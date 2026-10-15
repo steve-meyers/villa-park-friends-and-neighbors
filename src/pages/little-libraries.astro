@@ -15,7 +15,8 @@ try {
   loadError = true;
 }
 
-const sortedLibraries = [...libraries].sort((a, b) => a.name.localeCompare(b.name));
+const indexedLibraries = libraries.map((library, index) => ({ ...library, index }));
+const sortedLibraries = [...indexedLibraries].sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <BaseLayout
@@ -47,11 +48,15 @@ const sortedLibraries = [...libraries].sort((a, b) => a.name.localeCompare(b.nam
 
       <div class="flex flex-col gap-4">
         {sortedLibraries.map((library) => (
-          <div class="card">
+          <button
+            type="button"
+            data-library-index={library.index}
+            class="card text-left w-full cursor-pointer hover:-translate-y-0.5 transition-transform"
+          >
             <h3 class="mb-1">{library.name}</h3>
             {library.address && <p class="mb-1 text-sm text-neutral-600 dark:text-[#c9c2ae]">{library.address}</p>}
             {library.notes && <p class="mb-0 text-sm">{library.notes}</p>}
-          </div>
+          </button>
         ))}
       </div>
     </Fragment>
@@ -65,9 +70,6 @@ const sortedLibraries = [...libraries].sort((a, b) => a.name.localeCompare(b.nam
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
-  import markerIcon from 'leaflet/dist/images/marker-icon.png';
-  import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
-  import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
   interface LittleLibrary {
     name: string;
@@ -77,12 +79,22 @@ const sortedLibraries = [...libraries].sort((a, b) => a.name.localeCompare(b.nam
     notes: string;
   }
 
-  // Vite serves Leaflet's default marker images from its own package path, which
-  // doesn't resolve once bundled — point the icon urls at the imported assets instead.
-  L.Icon.Default.mergeOptions({
-    iconUrl: markerIcon,
-    iconRetinaUrl: markerIcon2x,
-    shadowUrl: markerShadow,
+  // An inline SVG divIcon instead of Leaflet's default image-based marker — the
+  // default depends on Vite resolving three separate image imports to the right
+  // URLs, which has proven unreliable across dev/build. This has no image to load,
+  // and lets the pin use the site's own palette instead of Leaflet's stock blue.
+  const libraryIcon = L.divIcon({
+    className: 'library-pin',
+    html: `
+      <svg width="28" height="40" viewBox="0 0 28 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 0C6.3 0 0 6.3 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.3 21.7 0 14 0z"
+          fill="#edd286" stroke="#24504c" stroke-width="2" />
+        <circle cx="14" cy="14" r="5" fill="#24504c" />
+      </svg>
+    `,
+    iconSize: [28, 40],
+    iconAnchor: [14, 40],
+    popupAnchor: [0, -38],
   });
 
   function buildPopupContent(library: LittleLibrary): HTMLElement {
@@ -109,11 +121,28 @@ const sortedLibraries = [...libraries].sort((a, b) => a.name.localeCompare(b.nam
     }).addTo(map);
 
     const markers = libraries.map((library) =>
-      L.marker([library.lat, library.lng]).addTo(map).bindPopup(buildPopupContent(library))
+      L.marker([library.lat, library.lng], { icon: libraryIcon }).addTo(map).bindPopup(buildPopupContent(library))
     );
 
     if (markers.length > 1) {
       map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [24, 24] });
     }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-library-index]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const marker = markers[Number(button.dataset.libraryIndex)];
+        if (!marker) return;
+        mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        map.flyTo(marker.getLatLng(), 16);
+        marker.openPopup();
+      });
+    });
   }
 </script>
+
+<style>
+  :global(.library-pin) {
+    background: transparent;
+    border: none;
+  }
+</style>
