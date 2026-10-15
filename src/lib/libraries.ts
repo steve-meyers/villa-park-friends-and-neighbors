@@ -1,5 +1,5 @@
 const SPREADSHEET_ID = '1M-0F9KgUrsooKOjV96dqKUWlD0Gu_6vjE3ZbWJJlg_g';
-const SHEET_RANGE = 'Libraries!A2:E1000';
+const SHEET_RANGE = 'Sheet1!A2:E1000';
 const SHEETS_API_BASE = 'https://sheets.googleapis.com/v4/spreadsheets';
 
 export const SHEET_EDIT_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit`;
