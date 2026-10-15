@@ -1,0 +1,119 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchLibraries, type LittleLibrary } from '../lib/libraries';
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=60');
+
+let libraries: LittleLibrary[] = [];
+let loadError = false;
+try {
+  libraries = await fetchLibraries();
+} catch (err) {
+  console.error('Failed to load little libraries', err);
+  loadError = true;
+}
+
+const sortedLibraries = [...libraries].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<BaseLayout
+  title="Little Free Libraries"
+  description="Find little free libraries around the Villa Park neighborhood — take a book, leave a book."
+>
+  <h1>Little Free Libraries</h1>
+  <p>Little free libraries around Villa Park — take a book, leave a book.</p>
+
+  {loadError && (
+    <div class="card">
+      <p class="mb-0">We couldn't load the map right now. Try refreshing in a bit.</p>
+    </div>
+  )}
+
+  {!loadError && libraries.length === 0 && (
+    <div class="card">
+      <p class="mb-0">No little libraries mapped yet — check back soon.</p>
+    </div>
+  )}
+
+  {!loadError && libraries.length > 0 && (
+    <Fragment>
+      <div
+        id="library-map"
+        class="h-[420px] w-full rounded-xl border border-[#e9e0c8] dark:border-night-border overflow-hidden mb-6"
+        data-libraries={JSON.stringify(libraries)}
+      />
+
+      <div class="flex flex-col gap-4">
+        {sortedLibraries.map((library) => (
+          <div class="card">
+            <h3 class="mb-1">{library.name}</h3>
+            {library.address && <p class="mb-1 text-sm text-neutral-600 dark:text-[#c9c2ae]">{library.address}</p>}
+            {library.notes && <p class="mb-0 text-sm">{library.notes}</p>}
+          </div>
+        ))}
+      </div>
+    </Fragment>
+  )}
+
+  <p class="mt-6">
+    Know of a little library that's not on the map yet? Let us know on the <a href="/contact">Contact</a> page.
+  </p>
+</BaseLayout>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import markerIcon from 'leaflet/dist/images/marker-icon.png';
+  import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+  import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
+  interface LittleLibrary {
+    name: string;
+    lat: number;
+    lng: number;
+    address: string;
+    notes: string;
+  }
+
+  // Vite serves Leaflet's default marker images from its own package path, which
+  // doesn't resolve once bundled — point the icon urls at the imported assets instead.
+  L.Icon.Default.mergeOptions({
+    iconUrl: markerIcon,
+    iconRetinaUrl: markerIcon2x,
+    shadowUrl: markerShadow,
+  });
+
+  function buildPopupContent(library: LittleLibrary): HTMLElement {
+    const container = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = library.name;
+    container.appendChild(title);
+    for (const line of [library.address, library.notes]) {
+      if (!line) continue;
+      container.appendChild(document.createElement('br'));
+      container.appendChild(document.createTextNode(line));
+    }
+    return container;
+  }
+
+  const mapEl = document.getElementById('library-map');
+  if (mapEl) {
+    const libraries: LittleLibrary[] = JSON.parse(mapEl.dataset.libraries ?? '[]');
+
+    const map = L.map(mapEl).setView([libraries[0].lat, libraries[0].lng], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const markers = libraries.map((library) =>
+      L.marker([library.lat, library.lng]).addTo(map).bindPopup(buildPopupContent(library))
+    );
+
+    if (markers.length > 1) {
+      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [24, 24] });
+    }
+  }
+</script>
