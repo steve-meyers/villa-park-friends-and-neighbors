@@ -86,15 +86,15 @@ const sortedLibraries = [...indexedLibraries].sort((a, b) => a.name.localeCompar
   const libraryIcon = L.divIcon({
     className: 'library-pin',
     html: `
-      <svg width="28" height="40" viewBox="0 0 28 40" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 0C6.3 0 0 6.3 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.3 21.7 0 14 0z"
-          fill="#edd286" stroke="#24504c" stroke-width="2" />
-        <circle cx="14" cy="14" r="5" fill="#24504c" />
+      <svg width="22" height="30" viewBox="0 0 22 30" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11 15 L4 15 L11 29 L18 15 Z" fill="#24504c" />
+        <circle cx="11" cy="9" r="8" fill="#edd286" stroke="#24504c" stroke-width="2" />
+        <ellipse cx="8" cy="6" rx="2" ry="1.4" fill="#fff" opacity="0.55" />
       </svg>
     `,
-    iconSize: [28, 40],
-    iconAnchor: [14, 40],
-    popupAnchor: [0, -38],
+    iconSize: [22, 30],
+    iconAnchor: [11, 29],
+    popupAnchor: [0, -27],
   });
 
   function buildPopupContent(library: LittleLibrary): HTMLElement {
@@ -125,7 +125,13 @@ const sortedLibraries = [...indexedLibraries].sort((a, b) => a.name.localeCompar
     );
 
     if (markers.length > 1) {
-      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [24, 24] });
+      // Markers extend ~11px either side and ~29px above their anchor point (see
+      // libraryIcon above) — asymmetric padding keeps the pin itself from getting
+      // clipped by the container's rounded corners, not just its anchor point.
+      map.fitBounds(L.featureGroup(markers).getBounds(), {
+        paddingTopLeft: [25, 45],
+        paddingBottomRight: [25, 20],
+      });
     }
 
     document.querySelectorAll<HTMLButtonElement>('[data-library-index]').forEach((button) => {
