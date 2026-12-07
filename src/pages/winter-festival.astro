@@ -44,7 +44,7 @@ const icsHref = event ? `/events/${eventSlug(event)}.ics` : undefined;
 const shareUrl = new URL('/winter-festival', Astro.url.origin).href;
 
 const ogDescription =
-  'Join us Saturday, December 12 from 11am–3pm at Joe P. Martinez Park for hot drinks, a neighbor craft market, and live music — free and open to the whole neighborhood.';
+  'Join us Saturday, December 12 from 11am–3pm at Joe P. Martinez Park for hot drinks, a neighbor craft market, live music, and a bounce house — free and open to the whole neighborhood.';
 
 const lineup = [
   {
@@ -223,14 +223,24 @@ const lineup = [
           <a href="https://orderlasalvadorenapupusas.mobile-webview8.com/" target="_blank" rel="noopener">See the menu · Ver el menú</a>
         </p>
       </div>
+      <div class="event-card highlight highlight--wide">
+        <span class="highlight__label">Kids · Niños</span>
+        <span class="feature__icon highlight__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M4 20.5V8l1.5-2.5L7 8v12.5M17 20.5V8l1.5-2.5L20 8v12.5"/><path d="M7 12c1.7-1.6 3.3-1.6 5 0 1.7-1.6 3.3-1.6 5 0"/><path d="M10 20.5v-3a2 2 0 0 1 4 0v3"/></svg>
+        </span>
+        <h2 class="highlight__title">Kids' Activities</h2>
+        <p class="highlight__es">Actividades para niños</p>
+        <p class="highlight__hours"><span>Featuring a bounce house!</span> <span>¡Con brincolín!</span></p>
+      </div>
     </section>
 
     <section class="event-card vendor">
-      <span class="vendor__label">Call for vendors · Vendedores</span>
-      <h2 class="vendor__title">Interested in being a vendor?</h2>
-      <p class="vendor__es">¿Le interesa ser vendedor? Escríbanos para más información.</p>
+      <span class="vendor__label">Vendors · Vendedores</span>
+      <h2 class="vendor__title">Vendor applications are closed for this year</h2>
+      <p class="vendor__text">Interested in being a vendor next year? Get in touch and we'll keep you in mind.</p>
+      <p class="vendor__es">Las solicitudes de vendedores están cerradas este año. ¿Le interesa participar el próximo año? Escríbanos.</p>
       <div class="vendor__ctas">
-        <a href="/contact" class="btn-primary">Contact Us</a>
+        <a href="/contact" class="btn-primary">Ask About Next Year</a>
       </div>
     </section>
 
@@ -460,6 +470,7 @@ const lineup = [
   .highlight__hours { margin: 0.6rem 0 0; font-weight: 700; font-size: 0.9rem; color: var(--color-gold); }
   .highlight__hours span,
   .highlight__note span { display: block; }
+  .highlight__icon { margin-top: 0.75rem; }
   .highlight__logo { display: block; width: auto; height: 4.5rem; max-width: 100%; margin-top: 0.75rem; }
   .highlight__count {
     margin: 0.75rem 0 0;
@@ -524,6 +535,7 @@ const lineup = [
     padding: 0.25rem 0.75rem;
   }
   .vendor__title { margin: 0.75rem 0 0.25rem; color: #fffaf0; }
+  .vendor__text { margin: 0 0 0.5rem; color: #fffaf0; }
   .vendor__es { margin: 0 0 1.25rem; color: var(--color-teal-light); }
   .vendor__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center; }
 

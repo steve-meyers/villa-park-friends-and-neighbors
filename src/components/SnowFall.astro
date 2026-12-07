@@ -48,12 +48,12 @@ const flakes = Array.from({ length: count }, (_, i) => {
     animation-iteration-count: infinite;
   }
 
-  /* A fixed, generous fall distance — simpler and more robust than measuring
-     the container's actual height, since anything past the real bottom is
-     just clipped by the parent's overflow:hidden rather than visible. */
+  /* Fall by animating `top` to 100% of the container rather than a fixed
+     pixel distance, so flakes always reach the bottom however tall the
+     section grows (a fixed 2000px stopped short once the page outgrew it). */
   @keyframes snowfall-drop {
-    from { transform: translate(0, 0); }
-    to { transform: translate(var(--drift), 2000px); }
+    from { top: -16px; transform: translateX(0); }
+    to { top: 100%; transform: translateX(var(--drift)); }
   }
 
   @media (prefers-reduced-motion: reduce) {
