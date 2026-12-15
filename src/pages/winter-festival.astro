@@ -1,50 +1,16 @@
 ---
-export const prerender = false;
-
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SnowFall from '../components/SnowFall.astro';
-import { fetchEventByShortId, buildGoogleAddUrl, formatEventDate, eventSlug } from '../lib/calendar';
+import { optimizedImage } from '../lib/image';
 
-// The real calendar event behind the "We Want YOU" blog post
-// (src/content/blog/we-want-you-for-at-the-villa-park-winter-festival.md).
-// Pulled live so this page can't drift out of sync with the actual event.
-const SHORT_ID = 'x9cahw';
+// The festival was Saturday, December 12, 2026. Now that it's over, this page
+// is a thank-you and photo recap; the pre-event version (live calendar
+// details, Add to Calendar, the call for vendors) is in git history.
 
-let event = null;
-let loadError = false;
-try {
-  event = await fetchEventByShortId(SHORT_ID);
-} catch (err) {
-  console.error('Failed to load Winter Festival event', err);
-  loadError = true;
-}
-
-Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=60');
-
-const dateOptions: Intl.DateTimeFormatOptions = { weekday: 'long', month: 'long', day: 'numeric' };
-const timeFormatter = new Intl.DateTimeFormat('en-US', {
-  hour: 'numeric',
-  minute: '2-digit',
-  timeZone: 'America/Denver',
-});
-
-const dateLabel = event ? formatEventDate(event, dateOptions) : 'Saturday, December 12';
-const timeLabel =
-  event && !event.allDay
-    ? `${timeFormatter.format(new Date(event.start))} – ${timeFormatter.format(new Date(event.end))}`
-    : '11:00 AM – 3:00 PM';
-const location = event?.location || '910 Tennyson St, Denver, CO 80204';
-const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
-const addCalHref = event ? buildGoogleAddUrl(event) : undefined;
-const icsHref = event ? `/events/${eventSlug(event)}.ics` : undefined;
-
-// This page is the full festival listing — the calendar event entry links
-// back here, so "Copy Link" (not a link onward to that thinner event page)
-// is what people actually want to share.
-const shareUrl = new URL('/winter-festival', Astro.url.origin).href;
+const shareUrl = new URL('/winter-festival', Astro.site).href;
 
 const ogDescription =
-  'Join us Saturday, December 12 from 11am–3pm at Joe P. Martinez Park for hot drinks, a neighbor craft market, live music, and a bounce house — free and open to the whole neighborhood.';
+  'Thank you for coming to the 2nd Annual Villa Park Winter Festival! See photos from a sunny day of live music, a neighbor craft market, pupusas, and a bounce house at Joe P. Martinez Park.';
 
 const lineup = [
   {
@@ -75,6 +41,34 @@ const lineup = [
     headliner: true,
   },
 ];
+
+// A pick of the 75 event photos uploaded as public/images/uploads/vp-winter-fest-2026-*.jpg.
+const photos = [
+  { n: 36, alt: 'Neighbors gathered under the pavilion at Joe P. Martinez Park on a sunny winter day' },
+  { n: 3, alt: 'A jazz trio with upright bass, trumpet, and drums performing on the plaza' },
+  { n: 4, alt: 'A bassist in a striped beanie playing upright bass in front of the colorfully painted stage' },
+  { n: 50, alt: 'A band playing on the painted stage under the pavilion' },
+  { n: 56, alt: 'Neighbors in winter coats standing on the lawn to watch the music' },
+  { n: 38, alt: 'Festivalgoers relaxing in camp chairs on the plaza beneath the pavilion' },
+  { n: 1, alt: 'Neighbors browsing a craft market table in the sunshine' },
+  { n: 24, alt: 'Shoppers and a fluffy dog moving between market tables under the pavilion' },
+  { n: 33, alt: 'Neighbors chatting with a vendor over a table of handmade wooden bowls' },
+  { n: 23, alt: 'A smiling vendor beside a table of carved wooden bowls and botanical prints' },
+  { n: 7, alt: 'The Kowal Guild metal art table, with the bounce house in the background' },
+  { n: 72, alt: "Neighbors gathered around a woodworker's table of turned wood pieces" },
+  { n: 68, alt: 'Hand-carved linocut prints, including a blue columbine, laid out on a vendor table' },
+  { n: 67, alt: 'Woven baskets and handmade crafts displayed on a lace tablecloth' },
+  { n: 61, alt: 'Knitted and crocheted goods spread across a vendor table' },
+  { n: 74, alt: 'A vendor laughing beside hand-printed cards clipped to a string' },
+  { n: 11, alt: 'The welcome table with a hand-painted "Festival de Invierno / Welcome to the Winter Festival" sign' },
+  { n: 63, alt: 'Three volunteers smiling behind a table of homemade treats' },
+  { n: 13, alt: 'Kids and parents lined up at the bounce house' },
+  { n: 15, alt: 'The La Salvadoreña Pupusas food truck parked at the park' },
+  { n: 44, alt: 'A plate of tacos with a wedge of lime on a park table' },
+  { n: 20, alt: 'A black-and-white dog in a red harness waiting patiently on the plaza' },
+  { n: 54, alt: 'Three friends hamming it up for the camera, one holding a hot drink' },
+  { n: 76, alt: 'A neighbor grinning at the camera under the pavilion' },
+].map(({ n, alt }) => ({ src: `/images/uploads/vp-winter-fest-2026-${n}.jpg`, alt }));
 ---
 
 <BaseLayout title="Winter Festival" description={ogDescription} image="/images/og-winter-festival.png">
@@ -116,72 +110,63 @@ const lineup = [
       <div class="hero__rule" aria-hidden="true"><span></span><span class="hero__rule-dot">❄</span><span></span></div>
       <p class="hero__title-es">Festival de Invierno</p>
 
-      {loadError && (
-        <p class="hero__error">We couldn't load live event details right now — the basics below are still correct.</p>
-      )}
-
-      <ul class="hero__facts">
-        <li class="hero__fact hero__fact--when">
-          <div class="hero__fact-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <span>{dateLabel}</span>
-          </div>
-          <div class="hero__fact-divider"></div>
-          <div class="hero__fact-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></svg>
-            <span>{timeLabel}</span>
-          </div>
-        </li>
-        <li class="hero__fact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <span>
-            <strong>Joe P. Martinez Park</strong>
-            <a href={mapHref} target="_blank" rel="noopener">{location}</a>
-          </span>
-        </li>
-      </ul>
+      <div class="hero__thanks">
+        <p class="hero__thanks-title">Thank you for coming!</p>
+        <p class="hero__thanks-es">¡Gracias por venir!</p>
+        <p class="hero__when">Saturday, December 12 · Joe P. Martinez Park</p>
+        <p class="hero__message">
+          Thanks to every neighbor who came out, to our musicians, vendors, and volunteers, and to La Salvadoreña
+          Pupusas for keeping everyone fed. See you next winter!
+        </p>
+        <p class="hero__message hero__message--es">
+          Gracias a todos los vecinos que vinieron, a nuestros músicos, vendedores y voluntarios, y a La Salvadoreña
+          Pupusas por alimentarnos a todos. ¡Nos vemos el próximo invierno!
+        </p>
+      </div>
 
       <div class="hero__ctas">
-        {addCalHref && <a href={addCalHref} target="_blank" rel="noopener" class="btn">Add to Calendar</a>}
-        {icsHref && <a href={icsHref} class="btn-ghost">Download .ics</a>}
+        <a href="#wf-photos" class="btn">See the Photos</a>
         <button type="button" class="btn-ghost" data-copy-link={shareUrl}>Copy Link</button>
       </div>
     </section>
 
-    <section class="features">
-      <div class="feature">
-        <span class="feature__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5z"/><path d="M17 11.5h1.8a2.7 2.7 0 0 1 0 5.4H17"/><path d="M8 3c-.8 1.2-.8 2.3 0 3.5M12 2.6c-.9 1.4-.9 2.7 0 4.1"/></svg>
-        </span>
-        <h3 class="feature__title">Hot Beverages</h3>
-        <p class="feature__es">Bebidas calientes</p>
-      </div>
-      <div class="feature">
-        <span class="feature__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.6 4h14.8L21 9.5z"/><path d="M3 9.5c1.5 1.8 3 1.8 4.5 0 1.5 1.8 3 1.8 4.5 0 1.5 1.8 3 1.8 4.5 0 1.5 1.8 3 1.8 4.5 0"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M9.5 20v-4.5h5V20"/></svg>
-        </span>
-        <h3 class="feature__title">Craft Market</h3>
-        <p class="feature__es">Mercado de artesanía</p>
-      </div>
-      <div class="feature">
-        <span class="feature__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/><path d="M9 9.5l10-2"/></svg>
-        </span>
-        <h3 class="feature__title">Live Music</h3>
-        <p class="feature__es">Música en vivo</p>
-      </div>
+    <section class="gallery" aria-labelledby="wf-photos">
+      <span class="highlight__label">Photos · Fotos</span>
+      <h2 id="wf-photos" class="gallery__title">Scenes from the Festival</h2>
+      <p class="highlight__es">Escenas del festival</p>
+      <ul class="gallery__grid">
+        {photos.map((photo, i) => (
+          <li>
+            <a href={photo.src} class="gallery__item" data-index={i} data-full={optimizedImage(photo.src, 1600, 80)}>
+              <img
+                src={optimizedImage(photo.src, 640)}
+                alt={photo.alt}
+                width="640"
+                height="480"
+                loading={i < 6 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
 
-    <p class="more">
-      <strong>+ Kids activities, food, and more!</strong>
-      <span>¡Actividades para niños, comida y más!</span>
-    </p>
+    <dialog class="lightbox" id="lightbox" aria-label="Festival photo">
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" alt="" />
+        <figcaption class="lightbox__caption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox__btn lightbox__close" aria-label="Close">×</button>
+      <button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="lightbox__btn lightbox__next" aria-label="Next photo">›</button>
+    </dialog>
 
     <section class="highlights">
       <div class="event-card highlight highlight--wide">
         <span class="highlight__label">Music · Música</span>
-        <h2 class="highlight__title">Live Music Lineup</h2>
-        <p class="highlight__es">Programa de música en vivo</p>
+        <h2 class="highlight__title">Thanks to Our Musicians</h2>
+        <p class="highlight__es">Gracias a nuestros músicos</p>
         <ol class="lineup">
           {lineup.map((set) => (
             <li class:list={['lineup__set', { 'lineup__set--headliner': set.headliner }]}>
@@ -202,9 +187,9 @@ const lineup = [
       <div class="event-card highlight highlight--center">
         <span class="highlight__label">Market · Mercado</span>
         <p class="highlight__count">11+</p>
-        <h2 class="highlight__title">Confirmed Vendors</h2>
-        <p class="highlight__es">Vendedores confirmados</p>
-        <p class="highlight__note">Local crafts · Artesanía local</p>
+        <h2 class="highlight__title">Local Vendors</h2>
+        <p class="highlight__es">Vendedores locales</p>
+        <p class="highlight__note">Thanks for sharing your crafts · Gracias por compartir su artesanía</p>
       </div>
       <div class="event-card highlight">
         <span class="highlight__label">Food · Comida</span>
@@ -217,30 +202,20 @@ const lineup = [
         />
         <h2 class="highlight__title">Pupusa Food Truck</h2>
         <p class="highlight__es">Camión de pupusas</p>
-        <p class="highlight__hours"><span>Serving 11:00 AM – 1:00 PM</span> <span>De 11:00 a.m. a 1:00 p.m.</span></p>
         <p class="highlight__note">
           <span>A local Villa Park favorite</span> <span>Un favorito local de Villa Park</span>
           <a href="https://orderlasalvadorenapupusas.mobile-webview8.com/" target="_blank" rel="noopener">See the menu · Ver el menú</a>
         </p>
       </div>
-      <div class="event-card highlight highlight--wide">
-        <span class="highlight__label">Kids · Niños</span>
-        <span class="feature__icon highlight__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M4 20.5V8l1.5-2.5L7 8v12.5M17 20.5V8l1.5-2.5L20 8v12.5"/><path d="M7 12c1.7-1.6 3.3-1.6 5 0 1.7-1.6 3.3-1.6 5 0"/><path d="M10 20.5v-3a2 2 0 0 1 4 0v3"/></svg>
-        </span>
-        <h2 class="highlight__title">Kids' Activities</h2>
-        <p class="highlight__es">Actividades para niños</p>
-        <p class="highlight__hours"><span>Featuring a bounce house!</span> <span>¡Con brincolín!</span></p>
-      </div>
     </section>
 
     <section class="event-card vendor">
-      <span class="vendor__label">Vendors · Vendedores</span>
-      <h2 class="vendor__title">Vendor applications are closed for this year</h2>
-      <p class="vendor__text">Interested in being a vendor next year? Get in touch and we'll keep you in mind.</p>
-      <p class="vendor__es">Las solicitudes de vendedores están cerradas este año. ¿Le interesa participar el próximo año? Escríbanos.</p>
+      <span class="vendor__label">Next year · El próximo año</span>
+      <h2 class="vendor__title">Want to be part of next year's festival?</h2>
+      <p class="vendor__text">Musicians, vendors, and volunteers: let us know and we'll reach out when planning starts.</p>
+      <p class="vendor__es">Músicos, vendedores y voluntarios: escríbanos y nos pondremos en contacto cuando empecemos a planear.</p>
       <div class="vendor__ctas">
-        <a href="/contact" class="btn-primary">Ask About Next Year</a>
+        <a href="/contact" class="btn-primary">Get in Touch</a>
       </div>
     </section>
 
@@ -267,6 +242,46 @@ const lineup = [
       }, 2000);
     });
   });
+
+  // Gallery lightbox. Each thumbnail is a plain link to the full photo, so
+  // without JS (or if <dialog> is missing) clicking just opens the image.
+  const lightbox = document.querySelector<HTMLDialogElement>('#lightbox');
+  const items = [...document.querySelectorAll<HTMLAnchorElement>('.gallery__item')];
+  if (lightbox && typeof lightbox.showModal === 'function' && items.length) {
+    const img = lightbox.querySelector<HTMLImageElement>('.lightbox__img')!;
+    const caption = lightbox.querySelector<HTMLElement>('.lightbox__caption')!;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + items.length) % items.length;
+      const item = items[current];
+      const alt = item.querySelector('img')?.alt ?? '';
+      img.src = item.dataset.full ?? item.href;
+      img.alt = alt;
+      caption.textContent = `${alt} (${current + 1} of ${items.length})`;
+    };
+
+    items.forEach((item, index) => {
+      item.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(index);
+        lightbox.showModal();
+      });
+    });
+
+    lightbox.querySelector('.lightbox__prev')?.addEventListener('click', () => show(current - 1));
+    lightbox.querySelector('.lightbox__next')?.addEventListener('click', () => show(current + 1));
+    lightbox.querySelector('.lightbox__close')?.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    // A click on the backdrop lands on the <dialog> itself rather than its contents.
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', () => img.removeAttribute('src'));
+  }
 </script>
 
 <style>
@@ -355,30 +370,27 @@ const lineup = [
     color: var(--color-teal-light);
   }
 
-  .hero__error { margin: 1rem auto 0; max-width: 32rem; font-size: 0.8rem; color: #f2ece0; opacity: 0.85; }
-
-  .hero__facts { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; text-align: left; }
-  @media (max-width: 480px) { .hero__facts { grid-template-columns: 1fr; } }
-
-  .hero__fact {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  .hero__thanks {
+    margin: 1.75rem 0 0;
+    padding: 1.25rem 1.25rem 1.35rem;
+    border-radius: 0.75rem;
     background: var(--color-gold);
     /* teal-deep, not gold-ink: gold-ink intentionally becomes gold itself in
-       dark mode (see global.css), which would vanish against this gold tile */
+       dark mode (see global.css), which would vanish against this gold panel */
     color: var(--color-teal-deep);
-    border-radius: 0.6rem;
-    padding: 0.85rem 1rem;
-    font-weight: 700;
   }
-  .hero__fact--when { flex-direction: column; align-items: stretch; gap: 0.5rem; }
-  .hero__fact-row { display: flex; align-items: center; gap: 0.75rem; }
-  .hero__fact-divider { height: 1px; background: rgba(36, 80, 76, 0.25); }
-  .hero__fact svg { width: 1.3rem; flex: none; }
-  .hero__fact strong { display: block; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: -0.01em; }
-  .hero__fact a { display: block; font-size: 0.82rem; color: var(--color-teal-deep); text-decoration: underline; text-underline-offset: 2px; opacity: 0.85; }
-  .hero__fact a:hover { opacity: 1; }
+  .hero__thanks-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .hero__thanks-es { margin: 0.2rem 0 0; font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; }
+  .hero__when { margin: 0.75rem 0 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+  .hero__message { margin: 0.75rem auto 0; max-width: 32rem; font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+  .hero__message--es { margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.85; }
 
   .hero__ctas { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
   .hero__ctas .btn { text-decoration: none; }
@@ -411,52 +423,76 @@ const lineup = [
     background: rgba(255, 250, 240, 0.055);
   }
 
-  .features {
-    position: relative;
-    max-width: 640px;
-    margin: 2.5rem auto 0;
+  .gallery { position: relative; max-width: 960px; margin: 2.5rem auto 0; text-align: center; scroll-margin-top: 5rem; }
+  .gallery__title { margin: 0.6rem 0 0.15rem; font-size: 1.5rem; color: #fffaf0; }
+  .gallery__grid {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.9rem;
-  }
-  @media (max-width: 480px) { .features { grid-template-columns: 1fr; } }
-
-  .feature {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
     gap: 0.5rem;
-    padding: 1.25rem 0.75rem;
+  }
+  @media (max-width: 640px) { .gallery__grid { grid-template-columns: repeat(2, 1fr); } }
+  .gallery__item {
+    display: block;
+    overflow: hidden;
+    border-radius: 0.5rem;
     border: 1.5px solid rgba(159, 208, 205, 0.22);
-    border-radius: 0.7rem;
     background: rgba(255, 250, 240, 0.055);
   }
-  @media (max-width: 480px) { .feature { flex-direction: row; text-align: left; } }
+  .gallery__item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.25s ease; }
+  .gallery__item:hover img { transform: scale(1.04); }
+  .gallery__item:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .gallery__item img { transition: none; } }
 
-  .feature__icon {
-    width: 3.2rem;
-    height: 3.2rem;
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 3.5rem 3.5rem 1.5rem;
+    border: 0;
+    background: transparent;
+    color: #fffaf0;
+  }
+  .lightbox::backdrop { background: rgba(10, 24, 22, 0.92); }
+  .lightbox__figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; pointer-events: none; }
+  .lightbox__img { max-width: 100%; max-height: calc(100% - 3rem); object-fit: contain; border-radius: 0.4rem; pointer-events: auto; }
+  .lightbox__caption { max-width: 40rem; font-size: 0.85rem; text-align: center; color: #cfe8e5; }
+  .lightbox__btn {
+    position: absolute;
     display: grid;
     place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid rgba(159, 208, 205, 0.5);
     border-radius: 50%;
-    background: var(--color-teal-light);
-    color: var(--color-teal-deep);
-    flex: none;
+    background: rgba(20, 48, 45, 0.85);
+    color: #fffaf0;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
   }
-  .feature__icon svg { width: 1.7rem; }
-
-  .feature__title { margin: 0; font-size: 1.05rem; color: #fffaf0; }
-  .feature__es { margin: 0; font-size: 0.85rem; color: var(--color-teal-light); }
-
-  .more { position: relative; max-width: 640px; margin: 1.75rem auto 0; text-align: center; }
-  .more strong { display: block; font-family: var(--font-heading); text-transform: uppercase; color: var(--color-gold); font-size: 1.15rem; }
-  .more span { display: block; font-size: 0.9rem; color: var(--color-teal-light); margin-top: 0.15rem; }
+  .lightbox__btn:hover { background: #255450; }
+  .lightbox__close { top: 0.75rem; right: 0.75rem; }
+  .lightbox__prev,
+  .lightbox__next { top: 50%; transform: translateY(-50%); }
+  .lightbox__prev { left: 0.5rem; }
+  .lightbox__next { right: 0.5rem; }
+  @media (max-width: 640px) {
+    .lightbox { padding: 3.5rem 0.75rem 4.5rem; }
+    .lightbox__prev,
+    .lightbox__next { top: auto; bottom: 0.75rem; transform: none; }
+    .lightbox__prev { left: calc(50% - 3.25rem); }
+    .lightbox__next { right: calc(50% - 3.25rem); }
+  }
 
   .highlights {
     position: relative;
     max-width: 640px;
-    margin: 1.75rem auto 0;
+    margin: 2.5rem auto 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.9rem;
@@ -467,10 +503,7 @@ const lineup = [
   .highlight--wide { grid-column: 1 / -1; }
   .highlight--center { justify-content: center; }
   .highlight--center .highlight__note { margin-top: 0; }
-  .highlight__hours { margin: 0.6rem 0 0; font-weight: 700; font-size: 0.9rem; color: var(--color-gold); }
-  .highlight__hours span,
   .highlight__note span { display: block; }
-  .highlight__icon { margin-top: 0.75rem; }
   .highlight__logo { display: block; width: auto; height: 4.5rem; max-width: 100%; margin-top: 0.75rem; }
   .highlight__count {
     margin: 0.75rem 0 0;
