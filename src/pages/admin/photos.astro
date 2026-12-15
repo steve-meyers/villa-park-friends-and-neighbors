@@ -1,0 +1,539 @@
+---
+export const prerender = false;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Photo Uploader — Villa Park FANs</title>
+  <style is:global>
+    :root {
+      --teal: #3f7a76;
+      --teal-dark: #24504c;
+      --gold: #edd286;
+      --ink: #3a2f10;
+      --paper: #fffaf0;
+      --line: #e9e0c8;
+      --muted: #6b6552;
+      --ok: #1b7a4d;
+      --bad: #b3432b;
+    }
+    html { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f4f1e8;
+      color: #222;
+    }
+    header.app-header { background: var(--teal-dark); color: #fff; padding: 18px 24px; }
+    header.app-header h1 { margin: 0 0 4px 0; font-size: 18px; letter-spacing: 0.3px; }
+    header.app-header p { margin: 0; font-size: 13px; color: #cfe3e0; max-width: 900px; line-height: 1.5; }
+    .auth-bar { display: flex; align-items: center; gap: 10px; padding: 10px 24px; background: #fff8e0; border-bottom: 1px solid #e2ddc9; font-size: 13px; }
+    .auth-bar a { color: var(--teal-dark); font-weight: 600; margin-left: auto; }
+    .auth-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--teal-dark); padding: 24px; }
+    .auth-gate[hidden] { display: none; }
+    .auth-gate-box { background: #fff; border-radius: 10px; padding: 32px 36px; max-width: 380px; text-align: center; }
+    .auth-gate-box h1 { font-size: 18px; margin: 0 0 12px 0; }
+    .auth-gate-box p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 18px 0; }
+    button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+    button.primary { background: var(--gold); border-color: var(--gold); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:active { transform: translateY(1px); }
+    .button-link { display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--gold); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 20px 24px 80px; }
+    .dropzone {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      min-height: 160px; padding: 24px; text-align: center;
+      border: 2px dashed #cfc5a6; border-radius: 10px; background: #fff; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover, .dropzone:focus-within, .dropzone.dragging { border-color: var(--teal); background: #f3f9f8; }
+    .dropzone strong { font-size: 15px; color: var(--teal-dark); }
+    .dropzone span { font-size: 12px; color: var(--muted); }
+    .dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+    .options { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 18px 0 8px; }
+    .options label { flex: 1 1 280px; display: block; font-size: 12px; font-weight: 600; color: #333; }
+    .options label .hint { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .options input { width: 100%; margin-top: 4px; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid #d8d2bd; border-radius: 6px; background: #fffef9; }
+    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .summary { font-size: 13px; color: var(--muted); margin: 6px 0 14px; min-height: 1.2em; }
+    .summary.bad { color: var(--bad); font-weight: 600; }
+
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .photo { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .photo img, .photo .placeholder { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee9d8; }
+    .photo .meta { padding: 6px 8px 8px; font-size: 11px; line-height: 1.35; }
+    .photo .name { display: block; font-weight: 700; color: #333; overflow-wrap: anywhere; }
+    .photo .status { display: block; color: var(--muted); }
+    .photo.done .status { color: var(--ok); font-weight: 600; }
+    .photo.failed { border-color: #e7b9ad; }
+    .photo.failed .status { color: var(--bad); font-weight: 600; }
+    .photo .remove {
+      position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+      border: 0; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 15px; line-height: 26px;
+    }
+
+    .result { margin-top: 24px; padding: 16px 18px; background: #fff; border: 1px solid #b9dcc9; border-radius: 10px; }
+    .result[hidden] { display: none; }
+    .result h2 { margin: 0 0 6px; font-size: 15px; color: var(--ok); }
+    .result p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #444; }
+    .result textarea { width: 100%; min-height: 120px; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 8px 10px; border: 1px solid #d8d2bd; border-radius: 6px; background: #fffef9; resize: vertical; }
+    .result .actions { margin-top: 8px; }
+
+    @media (max-width: 600px) {
+      main { padding: 16px 16px 60px; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="authGate" class="auth-gate">
+  <div class="auth-gate-box">
+    <h1>🏡 Villa Park FANs — Photo Uploader</h1>
+    <p id="gateStatus">Checking login status…</p>
+    <button type="button" id="gateLoginBtn" class="primary">Log in</button>
+  </div>
+</div>
+
+<div id="uploaderContent" hidden>
+
+<header class="app-header">
+  <h1>🏡 Villa Park FANs — Photo Uploader</h1>
+  <p>Add a whole batch of photos at once. They're shrunk to web size (2400px on the long side) right here in your browser, which also strips location data, then saved to the site together so it only rebuilds once. Afterwards they're in the CMS media library, ready to pick for any post or page.</p>
+</header>
+
+<div class="auth-bar">
+  <span id="authNote">Checking login status…</span>
+  <a href="/admin/">← Back to the CMS</a>
+</div>
+
+<main>
+  <label class="dropzone" id="dropzone">
+    <input type="file" id="fileInput" accept="image/*" multiple>
+    <strong>Drag photos here, or click to choose them</strong>
+    <span>Select as many as you like. JPEG, PNG, and iPhone photos all work (HEIC needs Safari).</span>
+  </label>
+
+  <div class="options">
+    <label>
+      Name the photos (optional)
+      <span class="hint">e.g. "winter-festival-2026" saves them as winter-festival-2026-01.jpg, -02.jpg, … Leave blank to keep each file's own name.</span>
+      <input type="text" id="prefixInput" placeholder="winter-festival-2026" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="actions">
+      <button type="button" id="clearBtn">Clear all</button>
+      <button type="button" id="uploadBtn" class="primary" disabled>Upload photos</button>
+    </div>
+  </div>
+  <p class="summary" id="summary" aria-live="polite"></p>
+
+  <ul class="grid" id="grid"></ul>
+
+  <section class="result" id="result" hidden>
+    <h2 id="resultTitle"></h2>
+    <p>They're in the CMS media library now; pick them from any image field there. They'll show on the live site once Netlify finishes rebuilding, usually within a few minutes. Paths, if you need to paste them anywhere:</p>
+    <textarea id="resultPaths" readonly></textarea>
+    <div class="actions">
+      <button type="button" id="copyPathsBtn">Copy paths</button>
+      <a href="/admin/" class="button-link">Open the CMS</a>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+<script is:inline>
+(function () {
+  "use strict";
+
+  var MAX_EDGE = 2400;
+  var JPEG_QUALITY = 0.85;
+  var MAX_PHOTOS = 200;
+
+  // ---- Netlify Identity gating ----
+  // Same approach as the Newsletter Builder (see the comments in
+  // src/pages/admin/newsletter.astro for why the session is read from
+  // localStorage rather than trusting the widget alone). This gate is only a
+  // convenience; /api/photos/* verify the session server-side on every call.
+  function readStoredSession() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem("gotrue.user") || "null");
+      return parsed && parsed.token && parsed.token.access_token ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  (function setUpAuthGate() {
+    var pollHandle = null;
+
+    function refreshAuthUI() {
+      var user = (window.netlifyIdentity && window.netlifyIdentity.currentUser()) || readStoredSession();
+      document.getElementById("authGate").hidden = !!user;
+      document.getElementById("uploaderContent").hidden = !user;
+      if (user) {
+        document.getElementById("authNote").textContent = "Logged in as " + (user.email || "admin") + ".";
+        if (pollHandle) {
+          clearInterval(pollHandle);
+          pollHandle = null;
+        }
+      } else {
+        document.getElementById("gateStatus").textContent = window.netlifyIdentity
+          ? "Log in with your site admin account to use this tool."
+          : "The login widget hasn't loaded yet — try refreshing the page.";
+      }
+    }
+
+    document.getElementById("gateLoginBtn").addEventListener("click", function () {
+      if (window.netlifyIdentity) window.netlifyIdentity.open("login");
+    });
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", refreshAuthUI);
+      window.netlifyIdentity.on("login", refreshAuthUI);
+      window.netlifyIdentity.on("logout", refreshAuthUI);
+    }
+    refreshAuthUI();
+    pollHandle = setInterval(refreshAuthUI, 500);
+  })();
+
+  // A fresh token per request, so a long batch outlives the hour-long session
+  // token. user.jwt() refreshes it when it's about to expire.
+  function authToken() {
+    var user = window.netlifyIdentity && window.netlifyIdentity.currentUser();
+    var stored = readStoredSession();
+    var fallback = stored ? stored.token.access_token : null;
+    if (user && typeof user.jwt === "function") {
+      return user.jwt().catch(function () { return fallback; });
+    }
+    return Promise.resolve(fallback);
+  }
+
+  function api(path, body, contentType) {
+    return authToken().then(function (token) {
+      var headers = { "Content-Type": contentType };
+      if (token) headers.Authorization = "Bearer " + token;
+      return fetch(path, { method: "POST", credentials: "same-origin", headers: headers, body: body });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    });
+  }
+
+  // ---- Photo list ----
+  // Each entry: { id, file, blob, url, status: "shrinking"|"ready"|"uploading"|"done"|"failed", message, el }
+  var photos = [];
+  var nextId = 1;
+  var busy = false;
+  var shrinkQueue = Promise.resolve();
+
+  var grid = document.getElementById("grid");
+  var summary = document.getElementById("summary");
+  var uploadBtn = document.getElementById("uploadBtn");
+  var clearBtn = document.getElementById("clearBtn");
+  var prefixInput = document.getElementById("prefixInput");
+
+  function slugify(text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+  }
+
+  // Names follow the prefix + position when a prefix is set, otherwise the
+  // original file name. The server adds -2, -3, … if a name is already taken.
+  function plannedNames() {
+    var prefix = slugify(prefixInput.value);
+    var pending = photos.filter(function (p) { return p.status !== "done" && p.status !== "failed"; });
+    var width = Math.max(2, String(pending.length).length);
+    var used = {};
+    var names = {};
+    pending.forEach(function (photo, i) {
+      var base = prefix
+        ? prefix + "-" + String(i + 1).padStart(width, "0")
+        : slugify(photo.file.name.replace(/\.[^.]+$/, "")) || "photo";
+      var name = base + ".jpg";
+      for (var n = 2; used[name]; n++) name = base + "-" + n + ".jpg";
+      used[name] = true;
+      names[photo.id] = name;
+    });
+    return names;
+  }
+
+  function render() {
+    var names = plannedNames();
+    photos.forEach(function (photo) {
+      var el = photo.el;
+      el.className = "photo " + photo.status;
+      el.querySelector(".name").textContent = names[photo.id] || photo.savedPath || photo.file.name;
+      var label = {
+        shrinking: "Shrinking…",
+        ready: photo.blob ? "Ready · " + formatSize(photo.blob.size) : "Ready",
+        uploading: "Uploading…",
+        done: "Saved",
+        failed: photo.message || "Failed"
+      }[photo.status];
+      el.querySelector(".status").textContent = label;
+      el.querySelector(".remove").hidden = busy || photo.status === "done";
+      if (photo.url && !el.querySelector("img")) {
+        var img = document.createElement("img");
+        img.src = photo.url;
+        img.alt = "";
+        el.querySelector(".placeholder").replaceWith(img);
+      }
+    });
+
+    var ready = photos.filter(function (p) { return p.status === "ready"; }).length;
+    var shrinking = photos.filter(function (p) { return p.status === "shrinking"; }).length;
+    var failed = photos.filter(function (p) { return p.status === "failed"; }).length;
+    uploadBtn.disabled = busy || shrinking > 0 || ready === 0;
+    uploadBtn.textContent = ready ? "Upload " + ready + " photo" + (ready === 1 ? "" : "s") : "Upload photos";
+    clearBtn.disabled = busy || photos.length === 0;
+    prefixInput.disabled = busy;
+
+    if (!busy) {
+      var parts = [];
+      if (shrinking) parts.push("Shrinking " + shrinking + "…");
+      if (ready) parts.push(ready + " ready to upload");
+      if (failed) parts.push(failed + " couldn't be used (see below)");
+      setSummary(parts.join(" · "));
+    }
+  }
+
+  function formatSize(bytes) {
+    return bytes < 1024 * 1024 ? Math.round(bytes / 1024) + " KB" : (bytes / 1024 / 1024).toFixed(1) + " MB";
+  }
+
+  function setSummary(text, isError) {
+    summary.textContent = text;
+    summary.classList.toggle("bad", !!isError);
+  }
+
+  function decode(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () {
+        return decodeWithImg(file);
+      });
+    }
+    return decodeWithImg(file);
+  }
+
+  function decodeWithImg(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("This browser can't read this photo. HEIC photos need Safari, or export them as JPEG first."));
+      };
+      img.src = url;
+    });
+  }
+
+  // Redrawing onto a canvas and re-encoding is what both shrinks the photo
+  // and drops its EXIF metadata (GPS location included).
+  function shrink(file) {
+    return decode(file).then(function (source) {
+      var width = source.naturalWidth || source.width;
+      var height = source.naturalHeight || source.height;
+      var scale = Math.min(1, MAX_EDGE / Math.max(width, height));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff"; // transparent PNGs would otherwise turn black as JPEG
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+      if (source.close) source.close();
+      if (source.src) URL.revokeObjectURL(source.src);
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) {
+          blob ? resolve(blob) : reject(new Error("Couldn't shrink this photo."));
+        }, "image/jpeg", JPEG_QUALITY);
+      });
+    });
+  }
+
+  function addFiles(fileList) {
+    var files = Array.prototype.filter.call(fileList, function (f) {
+      return /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name);
+    });
+    var room = MAX_PHOTOS - photos.filter(function (p) { return p.status !== "done"; }).length;
+    if (files.length > room) {
+      setSummary("You can upload up to " + MAX_PHOTOS + " photos at a time — only the first " + room + " were added.", true);
+      files = files.slice(0, Math.max(0, room));
+    }
+    var startedAt = photos.length;
+    files.forEach(function (file) {
+      var li = document.createElement("li");
+      li.innerHTML = '<div class="placeholder"></div><button type="button" class="remove" aria-label="Remove">×</button>' +
+        '<div class="meta"><span class="name"></span><span class="status"></span></div>';
+      var photo = { id: nextId++, file: file, blob: null, url: null, status: "shrinking", message: "", el: li };
+      li.querySelector(".remove").addEventListener("click", function () { removePhoto(photo); });
+      photos.push(photo);
+      grid.appendChild(li);
+      // One at a time: decoding dozens of full-size phone photos at once can
+      // run a phone or older laptop out of memory.
+      shrinkQueue = shrinkQueue.then(function () {
+        if (photos.indexOf(photo) === -1) return;
+        return shrink(file).then(function (blob) {
+          photo.blob = blob;
+          photo.url = URL.createObjectURL(blob);
+          photo.status = "ready";
+        }, function (err) {
+          photo.status = "failed";
+          photo.message = err.message;
+        }).then(render);
+      });
+    });
+    if (photos.length > startedAt) document.getElementById("result").hidden = true;
+    render();
+  }
+
+  function removePhoto(photo) {
+    if (busy) return;
+    photos.splice(photos.indexOf(photo), 1);
+    photo.el.remove();
+    if (photo.url) URL.revokeObjectURL(photo.url);
+    render();
+  }
+
+  function wait(seconds) {
+    return new Promise(function (resolve) { setTimeout(resolve, seconds * 1000); });
+  }
+
+  function uploadBlob(photo, attempt) {
+    return api("/api/photos/blob", photo.blob, "image/jpeg").then(function (res) {
+      if (res.ok) return res.data.sha;
+      if (res.status === 429 && attempt < 4) {
+        var seconds = Math.min(res.data.retryAfter || 30, 90);
+        setSummary("GitHub asked us to slow down — continuing in " + seconds + " seconds…");
+        return wait(seconds).then(function () { return uploadBlob(photo, attempt + 1); });
+      }
+      var err = new Error(res.data.error || "Upload failed (" + res.status + ").");
+      // Login and server-setup problems would fail every photo the same way,
+      // so stop the batch instead of marking each one failed.
+      err.stopBatch = res.status === 401 || res.status === 500;
+      throw err;
+    });
+  }
+
+  function upload() {
+    var names = plannedNames();
+    var batch = photos.filter(function (p) { return p.status === "ready"; });
+    if (!batch.length) return;
+    busy = true;
+    var uploaded = [];
+    var done = 0;
+
+    var chain = Promise.resolve();
+    batch.forEach(function (photo) {
+      chain = chain.then(function () {
+        photo.status = "uploading";
+        render();
+        setSummary("Uploading " + (done + 1) + " of " + batch.length + "…");
+        return uploadBlob(photo, 0).then(function (sha) {
+          uploaded.push({ photo: photo, name: names[photo.id], sha: sha });
+        }, function (err) {
+          if (err.stopBatch) throw err;
+          photo.status = "failed";
+          photo.message = err.message;
+        }).then(function () {
+          done++;
+          render();
+        });
+      });
+    });
+
+    chain.then(function () {
+      if (!uploaded.length) throw new Error("None of the photos could be uploaded.");
+      setSummary("Saving " + uploaded.length + " photo" + (uploaded.length === 1 ? "" : "s") + " to the site…");
+      return api("/api/photos/commit", JSON.stringify({
+        photos: uploaded.map(function (u) { return { name: u.name, sha: u.sha }; })
+      }), "application/json");
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.data.error || "Saving failed (" + res.status + ").");
+      uploaded.forEach(function (u, i) {
+        u.photo.status = "done";
+        u.photo.savedPath = res.data.paths[i];
+      });
+      busy = false;
+      render();
+      showResult(res.data.paths);
+    }).catch(function (err) {
+      // Anything uploaded but not committed goes back to "ready" so it can be
+      // retried; nothing reached the site.
+      uploaded.forEach(function (u) { if (u.photo.status === "uploading") u.photo.status = "ready"; });
+      photos.forEach(function (p) { if (p.status === "uploading") p.status = "ready"; });
+      busy = false;
+      render();
+      setSummary("Nothing was saved: " + err.message, true);
+    });
+  }
+
+  function showResult(paths) {
+    var failed = photos.filter(function (p) { return p.status === "failed"; }).length;
+    document.getElementById("resultTitle").textContent =
+      "Saved " + paths.length + " photo" + (paths.length === 1 ? "" : "s") +
+      (failed ? " (" + failed + " couldn't be used)" : "");
+    document.getElementById("resultPaths").value = paths.join("\n");
+    document.getElementById("result").hidden = false;
+    setSummary("");
+  }
+
+  // ---- Wiring ----
+  var dropzone = document.getElementById("dropzone");
+  var fileInput = document.getElementById("fileInput");
+
+  fileInput.addEventListener("change", function () {
+    addFiles(fileInput.files);
+    fileInput.value = "";
+  });
+  ["dragenter", "dragover"].forEach(function (type) {
+    dropzone.addEventListener(type, function (e) {
+      e.preventDefault();
+      dropzone.classList.add("dragging");
+    });
+  });
+  ["dragleave", "drop"].forEach(function (type) {
+    dropzone.addEventListener(type, function (e) {
+      e.preventDefault();
+      dropzone.classList.remove("dragging");
+    });
+  });
+  dropzone.addEventListener("drop", function (e) {
+    if (!busy && e.dataTransfer) addFiles(e.dataTransfer.files);
+  });
+  // Dropping a photo just outside the zone shouldn't navigate away and lose the batch.
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  prefixInput.addEventListener("input", render);
+  uploadBtn.addEventListener("click", upload);
+  clearBtn.addEventListener("click", function () {
+    photos.slice().forEach(removePhoto);
+    document.getElementById("result").hidden = true;
+  });
+  document.getElementById("copyPathsBtn").addEventListener("click", function () {
+    var btn = this;
+    navigator.clipboard.writeText(document.getElementById("resultPaths").value).then(function () {
+      btn.textContent = "Copied!";
+      setTimeout(function () { btn.textContent = "Copy paths"; }, 2000);
+    });
+  });
+  window.addEventListener("beforeunload", function (e) {
+    if (busy) e.preventDefault();
+  });
+})();
+</script>
+
+</body>
+</html>
