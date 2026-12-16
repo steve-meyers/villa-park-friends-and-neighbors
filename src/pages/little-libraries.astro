@@ -24,7 +24,10 @@ const sortedLibraries = [...indexedLibraries].sort((a, b) => a.name.localeCompar
   description="Find little free libraries around the Villa Park neighborhood — take a book, leave a book."
 >
   <h1>Little Free Libraries</h1>
-  <p>Little free libraries around Villa Park — take a book, leave a book.</p>
+  <p>
+    Little free libraries around Villa Park — take a book, leave a book. We're still mapping the neighborhood, so more
+    are coming soon. Know of one we're missing? <a href="/contact">Let us know</a>.
+  </p>
 
   {loadError && (
     <div class="card">
@@ -61,10 +64,6 @@ const sortedLibraries = [...indexedLibraries].sort((a, b) => a.name.localeCompar
       </div>
     </Fragment>
   )}
-
-  <p class="mt-6">
-    Know of a little library that's not on the map yet? Let us know on the <a href="/contact">Contact</a> page.
-  </p>
 </BaseLayout>
 
 <script>
