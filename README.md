@@ -1,50 +1,27 @@
 # Villa Park Friends and Neighbors
 
-A simple, low-cost neighborhood website: static Astro site + Decap CMS for content editing. No database, no server to maintain — content lives as markdown files in this repo.
+The website for Villa Park Friends and Neighbors (Villa Park FANs), a neighborhood group in Denver: [villaparkfans.com](https://villaparkfans.com).
 
-## Project structure
+It's an [Astro](https://astro.build) site hosted on Netlify. Posts, circles, resources, news links, and photos live as Markdown files and images in this repo, and admins edit them through [Decap CMS](https://decapcms.org) at `/admin`. Events come live from the group's shared Google Calendar. Most pages are built ahead of time; the events pages and the admin tools run as Netlify Functions. There's no database or server to maintain.
 
-```text
-/
-├── public/
-│   └── admin/          # Decap CMS admin panel (visit /admin on the live site)
-├── src/
-│   ├── content/
-│   │   ├── blog/        # blog posts (markdown)
-│   │   ├── resources/   # resource links (markdown)
-│   │   └── pages/       # one-off page content, e.g. about.md
-│   ├── layouts/
-│   └── pages/            # routes: /, /blog, /resources, /about, /contact
-└── netlify.toml
-```
+## Documentation
 
-## Commands
+| Guide | Who it's for |
+| :--- | :--- |
+| [Editing content](docs/editing-content.md) | Admins: what each section of the CMS controls, events, the homepage banner, and what needs a developer |
+| [Managing photos](docs/photos.md) | Admins: uploading photos and getting them onto the home page, circle pages, and posts |
+| [Newsletter Builder](docs/newsletter.md) | Admins: putting together the monthly newsletter and sending it with MailerLite |
+| [Development and deploying](docs/development.md) | Maintainers: running the site locally, how it's put together, settings, and Netlify setup |
 
-| Command           | Action                                       |
-| :----------------- | :-------------------------------------------- |
-| `npm install`       | Install dependencies                          |
-| `npm run dev`       | Start local dev server at `localhost:4321`    |
-| `npm run build`     | Build production site to `./dist/`            |
-| `npm run preview`   | Preview the build locally before deploying    |
+## Quick start
 
-## Deploying (Netlify, free tier)
+Requires Node 22.12 or newer.
 
-1. Push this repo to GitHub.
-2. In Netlify: **Add new site → Import an existing project**, pick this repo. Build command `npm run build`, publish directory `dist` (already set in `netlify.toml`).
-3. Enable **Identity** on the site (Site configuration → Identity → Enable). Under Identity settings, set registration to **Invite only** so only people you invite can log in.
-4. Enable **Git Gateway** (Identity → Services → Git Gateway) — this lets Decap CMS commit content changes on behalf of logged-in users without them needing a GitHub account.
-5. Invite your non-technical admins from the Identity tab. They'll get an email invite, set a password, and can then log in at `https://<your-site>/admin`.
-6. Contact form submissions show up under **Forms** in the Netlify dashboard automatically (no extra setup — this is what `data-netlify="true"` on the contact form enables).
+| Command | Action |
+| :--- | :--- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start the local dev server at `localhost:4321` |
+| `npm run build` | Build the production site to `./dist/` |
+| `npm run preview` | Preview the build locally before deploying |
 
-## Editing content
-
-Admins log in at `/admin` and get a simple form-based UI (Decap CMS) to:
-- Write and publish blog posts
-- Add/edit resource links
-- Edit the About page text
-
-Every change is committed to git automatically, so full history is preserved.
-
-## Adding a database later
-
-If the group later wants member accounts, comments, or event RSVPs, add [Supabase](https://supabase.com) (free tier: Postgres + auth) and call it from specific interactive components — the rest of the site stays static. No rewrite needed.
+The events pages and admin tools need a couple of secret settings to work locally; see [Development and deploying](docs/development.md#environment-variables).

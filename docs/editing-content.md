@@ -1,0 +1,48 @@
+# Editing content
+
+Admins log in at [villaparkfans.com/admin](https://villaparkfans.com/admin) with the account they were invited with. The CMS there is a set of simple forms for the site's content.
+
+## How publishing works
+
+When you click **Publish**, the CMS saves your change straight to the site's repo (there's no draft or review step) and Netlify rebuilds the site. Changes are usually live within a few minutes. Every change is kept in the repo's history, so nothing is ever truly lost.
+
+## What each section of the CMS controls
+
+| CMS section | Where it shows on the site | Notes |
+| :--- | :--- | :--- |
+| **Blog Posts** | [/blog](https://villaparkfans.com/blog), each post's own page, and the 3 newest on the home page | Set a **Featured Image** and its alt text to give the post a photo. Pick **Circles** to also show the post on those circle pages (see below). |
+| **Circles** | Each circle gets its own page at `/circles/<name>`, linked from the **Circles** menu and the About page | The description is the page's text. To add posts to a circle's page, tag the posts, not the circle. |
+| **Resources** | [/resources](https://villaparkfans.com/resources) | Lower **Display Order** numbers show first. |
+| **News** | [/news](https://villaparkfans.com/news) | Links to outside articles about the neighborhood. **Category** groups them; lower **Display Order** numbers show first. |
+| **Pages → About Page** | The text of [/about](https://villaparkfans.com/about) | |
+| **Homepage Banner** | A strip across the top of the home page | Turn it on or off with **Show Banner** without deleting anything. Add more than one message and they rotate. Each message can have a link. |
+| **About Page Photos** | The "Around the Neighborhood" photo gallery on both the home page and the About page | See [Managing photos](photos.md). |
+
+## Circles: getting a post onto a circle's page
+
+A circle page shows its description, then a **Circle Highlights** list of every blog post tagged with that circle, newest first. To add one:
+
+1. Open or create a blog post.
+2. In **Circles**, pick one or more circles.
+3. Publish. The post (with its featured image, if it has one) appears on each of those circle pages.
+
+## Events come from Google Calendar, not the CMS
+
+[/events](https://villaparkfans.com/events) shows a month view and a list of upcoming events, pulled live from the group's shared Google Calendar. To add or change an event, edit it in that Google Calendar. Anyone with edit access to the calendar can do this.
+
+- Changes show on the site within about 5 minutes; no rebuild needed.
+- Each event automatically gets its own shareable page with an **Add to Calendar** button and a downloadable `.ics` file.
+- The event description is shown on its page, so links and formatting you add in Google Calendar carry over.
+
+## Photos
+
+See [Managing photos](photos.md) for uploading photos and putting them on the home page, circle pages, and posts.
+
+## Things that need a developer
+
+These are built into the site's code rather than the CMS, so changing them means editing the code (or asking Claude to):
+
+- Special event pages like [/winter-festival](https://villaparkfans.com/winter-festival)
+- The contact form. Its submissions show up under **Forms** in the Netlify dashboard.
+- The newsletter signup form (it's MailerLite's embed code)
+- The Discord and Facebook group invites, the site menu, and the overall look of the site
