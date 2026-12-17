@@ -34,6 +34,16 @@ A circle page shows its description, then a **Circle Highlights** list of every 
 - Each event automatically gets its own shareable page with an **Add to Calendar** button and a downloadable `.ics` file.
 - The event description is shown on its page, so links and formatting you add in Google Calendar carry over.
 
+## Little free libraries map comes from a Google Sheet
+
+[/little-libraries](https://villaparkfans.com/little-libraries) maps the neighborhood's little free libraries, pulled live from the "Villa Park Little Library Database" Google Sheet. To add or change a library, edit that sheet. Anyone with edit access to it can do this.
+
+- Each row is one library: **Name**, **Latitude**, **Longitude**, **Address**, and optional **Notes**. Keep the columns in that order and don't rename the tab (`Sheet1`).
+- Coordinates can be decimal (`39.73225`, `-105.03742`) or degrees-minutes-seconds (`39°43'56.1"`, `-105°02'14.7"`). Longitude in Denver is always negative. To get a spot's coordinates, right-click it in Google Maps on a computer.
+- Changes show on the site within about 5 minutes; no rebuild needed.
+- A row whose coordinates can't be read is left off the map rather than placed wrong, so if a library doesn't appear, check its coordinates for a typo (e.g. a `.` where the `°` should be).
+- The map and list are public, so keep notes to what's fine for anyone to read.
+
 ## Photos
 
 See [Managing photos](photos.md) for uploading photos and putting them on the home page, circle pages, and posts.

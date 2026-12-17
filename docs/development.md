@@ -34,13 +34,13 @@ npm run dev      # http://localhost:4321
     ├── content.config.ts    # schema for each content collection
     ├── layouts/
     │   └── BaseLayout.astro # header, menu, light/dark toggle, homepage banner, footer
-    ├── lib/                 # Google Calendar, image CDN, and GitHub helpers
+    ├── lib/                 # Google Calendar, Google Sheets (little libraries), image CDN, and GitHub helpers
     ├── pages/
     │   ├── admin/           # Newsletter Builder and photo uploader
     │   ├── api/             # endpoints behind those admin tools
     │   ├── blog/, circles/  # post and circle pages built from content
     │   ├── events/          # per-event pages and .ics downloads
-    │   └── ...              # home, about, contact, events, news, resources, winter-festival
+    │   └── ...              # home, about, contact, events, little-libraries, news, resources, winter-festival
     └── styles/global.css    # colors, fonts, and theme
 ```
 
@@ -51,6 +51,7 @@ Most pages are **built ahead of time** when the site deploys: the home page, blo
 These pages **run on demand** as Netlify Functions (`export const prerender = false`):
 
 - `/events`, `/events/<event>`, and `/events/<event>.ics` fetch from Google Calendar on each request. Netlify's CDN caches them for 5 minutes.
+- `/little-libraries` fetches the little library list from a Google Sheet (`src/lib/libraries.ts`), also cached for 5 minutes. The map itself is drawn in the browser with [Leaflet](https://leafletjs.com) and OpenStreetMap tiles.
 - `/admin/newsletter` and `/admin/photos`, plus their endpoints under `/api/newsletter/*` and `/api/photos/*`.
 
 ## Content collections and the CMS
@@ -68,6 +69,10 @@ When adding or renaming a field, change both.
 
 For how photos are uploaded and stored, see [Managing photos](photos.md).
 
+### Link preview images
+
+When a page is shared on Discord, Facebook, or in a text, the preview shows its `og:image`. `BaseLayout` uses `public/images/og-default.png` unless a page passes its own with the `image` prop, e.g. `<BaseLayout image="/images/og-little-libraries.png">`. Every new page should get its own: a 1200×630 PNG in `public/images/og-<page>.png`, in the same style as the existing ones (the site's colors, fonts, and pinned-card look). The existing ones were made by laying out the card as an HTML page and screenshotting it at 1200×630.
+
 ## Environment variables
 
 Set these in Netlify under **Site configuration → Environment variables**. For local development, put them in a `.env` file at the repo root (it's git-ignored).
@@ -75,6 +80,7 @@ Set these in Netlify under **Site configuration → Environment variables**. For
 | Variable | Used by | What it is |
 | :--- | :--- | :--- |
 | `GOOGLE_CALENDAR_API_KEY` | Events pages and the Newsletter Builder's event picker | A Google Cloud API key with the Google Calendar API enabled. The calendar itself must be public; its ID is in `src/lib/calendar.ts`. |
+| `GOOGLE_SHEETS_API_KEY` | Little free libraries map | A Google Cloud API key with the Google Sheets API enabled. The sheet must be viewable by anyone with the link; its ID is in `src/lib/libraries.ts`. |
 | `GITHUB_CONTENT_TOKEN` | Newsletter Builder's save/load, photo uploader | A GitHub token with read and write access to this repo's contents. A fine-grained token scoped to just this repo is best. |
 
 ## Deploying (Netlify)
