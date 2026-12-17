@@ -108,10 +108,21 @@ const organizationSchema = {
         <nav class="hidden lg:flex flex-wrap items-center gap-5">
           <a href="/" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline">Home</a>
           <a href="/blog" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline">Blog</a>
-          <a href="/events" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline">Events</a>
-          <a href="/winter-festival" class="font-heading text-gold font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline">❄️ Winter Festival</a>
+          <details class="relative group">
+            <summary
+              class="block font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden"
+            >
+              <span
+                class="underline-offset-4 decoration-gold group-hover:underline group-focus-within:underline"
+                >Events</span
+              > ▾
+            </summary>
+            <div class="absolute left-0 mt-2 min-w-56 bg-white dark:bg-night-surface rounded-xl shadow-lg py-2 z-20">
+              <a href="/events" class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10">All Events</a>
+              <a href="/winter-festival" class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10">❄️ Winter Festival</a>
+            </div>
+          </details>
           <a href="/news" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline">News</a>
-          <a href="/little-libraries" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline">Little Libraries</a>
           <details class="relative group">
             <summary
               class="block font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden"
@@ -132,9 +143,20 @@ const organizationSchema = {
               ))}
             </div>
           </details>
-          <a href="/resources" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline"
-            >Resources</a
-          >
+          <details class="relative group">
+            <summary
+              class="block font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden"
+            >
+              <span
+                class="underline-offset-4 decoration-gold group-hover:underline group-focus-within:underline"
+                >Resources</span
+              > ▾
+            </summary>
+            <div class="absolute left-0 mt-2 min-w-56 bg-white dark:bg-night-surface rounded-xl shadow-lg py-2 z-20">
+              <a href="/resources" class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10">All Resources</a>
+              <a href="/little-libraries" class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10">Little Libraries</a>
+            </div>
+          </details>
           <a href="/about" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline">About</a>
           <a href="/contact" class="font-heading text-white font-semibold text-sm uppercase tracking-wider no-underline underline-offset-4 decoration-gold hover:underline focus-visible:underline"
             >Contact</a
@@ -193,25 +215,24 @@ const organizationSchema = {
             class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10"
             >Blog</a
           >
+          <span
+            class="px-4 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-neutral-400 dark:text-neutral-300"
+            >Events</span
+          >
           <a
             href="/events"
-            class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10"
-            >Events</a
+            class="block px-4 py-2 pl-6 text-teal-dark text-sm no-underline hover:bg-teal/10"
+            >All Events</a
           >
           <a
             href="/winter-festival"
-            class="block px-4 py-2 text-gold-dark font-semibold no-underline hover:bg-teal/10"
+            class="block px-4 py-2 pl-6 text-teal-dark text-sm no-underline hover:bg-teal/10"
             >❄️ Winter Festival</a
           >
           <a
             href="/news"
-            class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10"
+            class="block px-4 py-2 mt-1 text-teal-dark font-medium no-underline hover:bg-teal/10"
             >News</a
-          >
-          <a
-            href="/little-libraries"
-            class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10"
-            >Little Libraries</a
           >
           <span
             class="px-4 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-neutral-400 dark:text-neutral-300"
@@ -225,14 +246,23 @@ const organizationSchema = {
               {circle.data.title}
             </a>
           ))}
+          <span
+            class="px-4 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-neutral-400 dark:text-neutral-300"
+            >Resources</span
+          >
           <a
             href="/resources"
-            class="block px-4 py-2 mt-1 text-teal-dark font-medium no-underline hover:bg-teal/10"
-            >Resources</a
+            class="block px-4 py-2 pl-6 text-teal-dark text-sm no-underline hover:bg-teal/10"
+            >All Resources</a
+          >
+          <a
+            href="/little-libraries"
+            class="block px-4 py-2 pl-6 text-teal-dark text-sm no-underline hover:bg-teal/10"
+            >Little Libraries</a
           >
           <a
             href="/about"
-            class="block px-4 py-2 text-teal-dark font-medium no-underline hover:bg-teal/10"
+            class="block px-4 py-2 mt-1 text-teal-dark font-medium no-underline hover:bg-teal/10"
             >About</a
           >
           <a
