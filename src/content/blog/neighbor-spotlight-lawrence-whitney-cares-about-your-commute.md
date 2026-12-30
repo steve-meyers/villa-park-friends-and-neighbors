@@ -2,7 +2,10 @@
 title: "Neighbor Spotlight: Lawrence Whitney Cares About Your Commute!"
 date: 2026-08-31T16:08:00.000-06:00
 author: Neighborhood Team
-summary: "\n\n"
+summary: >+
+  Meet Lawrence Whitney, the Villa Park neighbor who adopted two RTD bus stops
+  at 10th and Knox in Denver to cut litter and make riding the bus nicer.
+
 image: /images/uploads/img_4690.jpeg
 circles:
   - green-team-beautification
