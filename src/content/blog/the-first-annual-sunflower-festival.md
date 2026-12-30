@@ -2,6 +2,8 @@
 title: "The First Annual Sunflower Festival "
 date: 2026-08-02T14:39:00.000-06:00
 author: The Neighborhood Team
+summary: "Pancakes, live jazz, mimosas and kids' games: how neighbors celebrated
+  the first Sunflower Festival at Denver's Martinez Park Community Garden."
 image: /images/uploads/img_20260801_094001654.jpg
 circles:
   - green-team-beautification
