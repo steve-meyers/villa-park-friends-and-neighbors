@@ -3,8 +3,7 @@ title: "Advocacy Win: Porta Potties for the People"
 date: 2026-09-08T11:43:00.000-06:00
 author: Neighborhood Team
 summary: Joe P. Martinez Park in Villa Park, Denver now has a fully accessible
-  porta potty. Here's how neighbors worked advocated to the city to get it
-  installed.
+  porta potty. Here's how neighbors advocated to the city to get it installed.
 image: /images/uploads/img_8021.jpeg
 imageAlt: An accessible porta potty installed in Joe P. Martinez Park in Villa
   Park, Denver
