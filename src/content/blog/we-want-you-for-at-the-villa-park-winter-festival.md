@@ -2,6 +2,8 @@
 title: We Want YOU for the Villa Park Winter Festival!!!
 date: 2026-10-10T09:10:00.000-06:00
 author: Neighborhood Team
+summary: "Play music, sell your crafts or help plan: how neighbors can get
+  involved in the 2026 Villa Park Winter Festival in Denver."
 image: /images/uploads/winter-festival-0.jpg
 imageAlt: Neighbors walk around Joe P Martinez Park at the Villa Park Winter
   Festival while a jazz band plays in the background in Villa Park, Denver
