@@ -5,6 +5,7 @@ author: The Neighborhood Team
 summary: "Pancakes, live jazz, mimosas and kids' games: how neighbors celebrated
   the first Sunflower Festival at Denver's Martinez Park Community Garden."
 image: /images/uploads/img_20260801_094001654.jpg
+imageAlt: Neighbors gather for pancakes at the community garden
 circles:
   - green-team-beautification
 ---
