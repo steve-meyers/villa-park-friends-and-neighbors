@@ -2,6 +2,8 @@
 title: Happy Hours, Happier Neighbors
 date: 2026-08-11T14:22:00.000-06:00
 author: Neighborhood Team
+summary: Villa Park neighbors beat the Denver heat with our first community
+  happy hour at the Martinez Park Community Garden. More are on the way.
 image: /images/uploads/966cd941-ac45-458d-a1ae-10bba768bec5.jpg
 circles:
   - general-resource-sharing
