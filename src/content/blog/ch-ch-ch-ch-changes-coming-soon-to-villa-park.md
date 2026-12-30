@@ -27,7 +27,7 @@ Hopefully the resurfacing makes it a more attractive place to play! Denver has a
 
 ## New Path Connecting Gulch Trail to Hazel Bridge
 
-Have you ever heard of a desire path? Desire paths are unpaved places that people want to walk, and walk there so much that they wear out little dirt paths through the grass. Here in Villa Park, there was a desire path on the Lakewood Gulch Trail, just north of 12th Avenue between Hooker Street and Hazel Court, that connected the trial to the bridge crossing the train tracks. Here it is from above: 
+Have you ever heard of a desire path? Desire paths are unpaved places that people want to walk, and walk there so much that they wear out little dirt paths through the grass. Here in Villa Park, there was a desire path on the Lakewood Gulch Trail, just north of 12th Avenue between Hooker Street and Hazel Court, that connected the trail to the bridge crossing the train tracks. Here it is from above: 
 
 ![An aerial image of the desire path leading to the bridge in Villa Park, Denver](/images/uploads/new-path-aerial.jpg "An aerial image of the desire path leading to the bridge")
 
@@ -66,4 +66,4 @@ DOTI's website has more info, but this is the type of upgrade you can expect at 
 
 You can see more about all the upgrades on the [2027 Pedestrian Crossing Construction page on DOTI's website here.](https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Projects/2027-Pedestrian-Crossing-Construction)
 
-I hope you've enjoyed this tour of upcoming improvements to our neighborhood. It's exciting to live in a place that is changing, and its even more exciting to be a part of that change. If you want to be a part of changing our neighborhood into everything it is capable of - a place where all our welcome and opportunities abound - join us! Feel free to [Contact Us](https://villaparkfans.com/contact/) if you have great ideas for neighborhood improvements in the future, too!
+I hope you've enjoyed this tour of upcoming improvements to our neighborhood. It's exciting to live in a place that is changing, and its even more exciting to be a part of that change. If you want to be a part of changing our neighborhood into everything it is capable of - a place where all are welcome and opportunities abound - join us! Feel free to [Contact Us](https://villaparkfans.com/contact/) if you have great ideas for neighborhood improvements in the future, too!
