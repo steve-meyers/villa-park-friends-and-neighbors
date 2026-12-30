@@ -2,6 +2,9 @@
 title: Ch-Ch-Ch-Ch-Changes! Coming Soon to Villa Park
 date: 2026-10-23T12:32:00.000-06:00
 author: Neighborhood Team
+summary: "See what's changing in Denver's Villa Park: a resurfaced basketball
+  court, a new path to the Hazel bridge, and safer crossings on Perry, 10th and
+  12th."
 image: /images/uploads/leaves-changing-in-vp.jpeg
 imageAlt: Trees changing from green to yellow along 12th Avenue in Villa Park, Denver
 circles:
