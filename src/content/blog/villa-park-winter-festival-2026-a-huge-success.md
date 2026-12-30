@@ -2,6 +2,9 @@
 title: "Villa Park Winter Festival 2026 - A Huge Success! "
 date: 2026-12-16T13:20:00.000-07:00
 author: Neighborhood Team
+summary: "Four live bands, a craft market, pupusas and a bounce house: a look
+  back at the 2026 Villa Park Winter Festival at Joe P. Martinez Park in
+  Denver."
 image: /images/uploads/vp-winter-fest-2026-11.jpg
 imageAlt: A sign in English and Spanish welcoming visitors to the Villa Park
   Winter Festival in Villa Park, Denver
