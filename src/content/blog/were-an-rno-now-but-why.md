@@ -2,7 +2,9 @@
 title: We're an RNO now! But Why?
 date: 2026-09-30T13:39:00.000-06:00
 author: Neighborhood Team
-summary: "\n\n"
+summary: >
+  Villa Park Friends and Neighbors is now a Registered Neighborhood Organization
+  (RNO) in Denver. Here's what an RNO does and why it matters.
 image: /images/uploads/img_7269.jpeg
 imageAlt: 'The "Villa Park Gateway" sign in Villa Park, Denver. '
 circles:
