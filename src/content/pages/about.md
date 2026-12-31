@@ -11,15 +11,23 @@ As an RNO, we are an action-oriented group of neighbors organizing to make Villa
 
 If you want to get plugged in with neighbors or want to advocate for neighborhood improvements, Villa Park Friends and Neighbors is the place for you!
 
-**What's an RNO?** It stands for Registered Neighborhood Organization. Being registered with the City of Denver means we can weigh in with the city on things that affect the neighborhood, like rezonings and liquor licenses. An RNO isn't an HOA. [Read more about why we became one.](/blog/were-an-rno-now-but-why)
+### What's an RNO?
 
-**Our boundaries:** Dry Gulch to the north, 6th Avenue to the south, Federal Boulevard to the east, and Sheridan Boulevard to the west. See the [Villa Park neighborhood page](/villa-park-denver) for a map and more about the area.
+RNO stands for Registered Neighborhood Organization. Being registered with the City of Denver means we can weigh in with the city on things that affect the neighborhood, like rezonings and liquor licenses. An RNO isn't an HOA. [Read more about why we became one.](/blog/were-an-rno-now-but-why)
 
-**Meetings:** Our general meetings are typically held quarterly, and are open to anyone who wants to attend. You'll find the next one on our [Events page](/events).
+### Our boundaries
+
+Dry Gulch to the north, 6th Avenue to the south, Federal Boulevard to the east, and Sheridan Boulevard to the west. See the [Villa Park neighborhood page](/villa-park-denver) for a map and more about the area.
+
+### Meetings
+
+Our general meetings are typically held quarterly, and are open to anyone who wants to attend. You'll find the next one on our [Events page](/events).
 
 We also have smaller meetings focused on specific topics, which we usually organize on [our Discord](https://discord.gg/Aayzn8WpZC). These are held by our "circles," and you can read more about them [below](#our-circles).
 
-**Bylaws:** We don't have bylaws yet. They're coming in 2027.
+### Bylaws
+
+We don't have bylaws yet. They're coming in 2027.
 
 ## How to join
 

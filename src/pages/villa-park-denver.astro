@@ -18,6 +18,7 @@ const places = [
   { name: 'Perry Station (W Line)', kind: 'station', lat: 39.73479, lng: -105.03996 },
   { name: 'Sheridan Station (W Line)', kind: 'station', lat: 39.73514, lng: -105.0531 },
 ];
+const parks = places.filter((place) => place.kind === 'park');
 ---
 
 <BaseLayout
@@ -38,9 +39,17 @@ const places = [
     data-places={JSON.stringify(places)}
   >
   </div>
+  <ol class="map-list list-none pl-0 mb-2 text-sm" aria-label="Parks on the map">
+    {parks.map((park, i) => (
+      <li class="mb-0">
+        <button type="button" data-park={i} class="cursor-pointer text-left hover:underline">
+          <span class="map-pin map-pin--key">{i + 1}</span>{park.name}
+        </button>
+      </li>
+    ))}
+  </ol>
   <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-    <span><span class="map-key map-key--park"></span>Parks</span>
-    <span><span class="map-key map-key--station"></span>Light rail stations</span>
+    <span><span class="map-key"></span>Light rail stations</span>
     <span>Outline: <a href="https://opendata-geospatialdenver.hub.arcgis.com/" target="_blank" rel="noopener noreferrer">City of Denver open data</a></span>
   </p>
 
@@ -81,18 +90,37 @@ const places = [
     }).addTo(map);
     map.fitBounds(outline.getBounds(), { padding: [12, 12] });
 
-    for (const place of places) {
-      L.circleMarker([place.lat, place.lng], {
-        radius: 8,
+    for (const station of places.filter((place) => place.kind === 'station')) {
+      L.circleMarker([station.lat, station.lng], {
+        radius: 6,
         color: '#24504c',
         weight: 2,
-        fillColor: place.kind === 'park' ? '#5fa463' : '#edd286',
+        fillColor: '#edd286',
         fillOpacity: 1,
       })
         .addTo(map)
-        .bindTooltip(place.name)
-        .bindPopup(place.name);
+        .bindTooltip(station.name)
+        .bindPopup(station.name);
     }
+
+    // Parks are numbered to match the list under the map.
+    const parkMarkers = places
+      .filter((place) => place.kind === 'park')
+      .map((park, i) =>
+        L.marker([park.lat, park.lng], {
+          icon: L.divIcon({ className: 'map-pin', html: String(i + 1), iconSize: [22, 22] }),
+          alt: park.name,
+        })
+          .addTo(map)
+          .bindTooltip(park.name)
+          .bindPopup(park.name)
+      );
+    document.querySelectorAll<HTMLButtonElement>('[data-park]').forEach((button) => {
+      button.addEventListener('click', () => {
+        mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        parkMarkers[Number(button.dataset.park)]?.openPopup();
+      });
+    });
   }
 </script>
 
@@ -104,10 +132,28 @@ const places = [
     margin-right: 0.4rem;
     border: 2px solid #24504c;
     border-radius: 999px;
+    background: #edd286;
     vertical-align: -0.1rem;
   }
-  .map-key--park { background: #5fa463; }
-  .map-key--station { background: #edd286; }
+
+  .map-list { display: grid; gap: 0.35rem 1.25rem; }
+  @media (min-width: 640px) {
+    .map-list { grid-template-columns: 1fr 1fr; }
+  }
+
+  :global(.map-pin) {
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #2f6b3a;
+    color: #fff;
+    font: 800 12px/18px var(--font-body);
+    text-align: center;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  }
+  :global(.map-pin--key) { display: inline-block; margin-right: 0.5rem; }
 
   .neighborhood-content :global(img) {
     width: 100%;

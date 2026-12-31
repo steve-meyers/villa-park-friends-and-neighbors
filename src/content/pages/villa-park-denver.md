@@ -15,7 +15,7 @@ Villa Park's borders are easy to spot on a map:
 * **East:** Federal Boulevard
 * **West:** Sheridan Boulevard, plus a few blocks just west of it near 12th Avenue
 
-Barnum is across 6th Avenue to the south, West Colfax is across the gulch to the north, and the city of Lakewood is to the west.
+West Colfax is across the gulch to the north, Sun Valley is across Federal Boulevard to the east, Barnum is across 6th Avenue to the south, and the city of Lakewood is to the west.
 
 ![The downtown Denver skyline seen from Villa Park](/images/uploads/pa260023.jpg)
 
@@ -28,8 +28,8 @@ Lakewood Gulch and Dry Gulch run through the neighborhood, with a paved trail al
 * **[Joe P. Martinez Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Martinez-Park)** is our newly renovated neighborhood park and the home of the [Villa Park Winter Festival](/winter-festival). It's named for Private Joe P. Martinez, who received the Medal of Honor for his service in World War II.
 * **[Lakewood / Dry Gulch Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Lakewood-Dry-Gulch-Park)** follows the creeks, with a paved trail, a playground, and disc golf.
 * **[Parque de la Amistad (Friendship Park)](https://www.google.com/maps/search/?api=1&query=39.733441,-105.0383162)** is a small green space just north of 10th Avenue near Perry Street.
-* **[Sandos Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Sandos-Park)** follows Weir Gulch in the southeast corner of the neighborhood, near 6th Avenue and Federal Boulevard, with baseball and soccer fields and a bike skills course.
-* **[Paco Sánchez Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Sanchez-Paco-Park)**, just across the gulch, has a big playground, basketball courts, and a skate park.
+* **[Sandos Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Sandos-Park)** follows Weir Gulch in the southeast corner of the neighborhood, near 6th Avenue and Federal Boulevard, with softball, baseball, and soccer fields and a bike skills course.
+* **[Paco Sánchez Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Sanchez-Paco-Park)** spans Lakewood Gulch in the northeast corner of the neighborhood, with a big playground, basketball courts, and a skate park.
 
 ![A creek running through golden fall leaves in Villa Park, Denver](/images/uploads/villa-park-gulch-fall.jpg)
 
@@ -41,7 +41,14 @@ RTD's W Line runs along Lakewood Gulch between downtown Denver and Golden. Three
 * **Perry Station**, 1199 N Perry St.
 * **Sheridan Station**, 1198 Sheridan Blvd.
 
-Buses run on 10th Avenue, Federal Boulevard, and Sheridan Boulevard. See [RTD's routes and schedules](https://www.rtd-denver.com/routes-services) for times.
+Five bus routes run through or along the edge of the neighborhood:
+
+* **Route 1:** Knox Court
+* **Route 9:** 10th Avenue
+* **Routes 30 and 31:** Federal Boulevard
+* **Route 51:** Sheridan Boulevard
+
+See [RTD's routes and schedules](https://www.rtd-denver.com/routes-services) for times.
 
 ![An RTD W Line light rail train at a station near Villa Park, Denver](/images/uploads/villa-park-w-line-train.jpg)
 
