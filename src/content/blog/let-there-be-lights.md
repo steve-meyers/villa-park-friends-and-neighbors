@@ -19,8 +19,4 @@ According to a city employee we spoke to, these lights came from a grant won by 
 
 Happy New Year from Villa Park Friends and Neighbors!
 
-
-
-
-
-![]()
+![The new solar lighting illuminates the paths at Paco Sanchez in Villa Park](villaparkfans.com/images/uploads/lights-at-night.jpg)
