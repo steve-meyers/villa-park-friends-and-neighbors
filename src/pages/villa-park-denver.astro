@@ -39,19 +39,16 @@ const parks = places.filter((place) => place.kind === 'park');
     data-places={JSON.stringify(places)}
   >
   </div>
-  <ol class="map-list list-none pl-0 mb-2 text-sm" aria-label="Parks on the map">
+  <ul class="map-list list-none pl-0 mt-4 mb-4 text-sm" aria-label="Map key">
     {parks.map((park, i) => (
       <li class="mb-0">
-        <button type="button" data-park={i} class="cursor-pointer text-left hover:underline">
+        <button type="button" data-park={i} class="flex items-center cursor-pointer text-left hover:underline">
           <span class="map-pin map-pin--key">{i + 1}</span>{park.name}
         </button>
       </li>
     ))}
-  </ol>
-  <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-    <span><span class="map-key"></span>Light rail stations</span>
-    <span>Outline: <a href="https://opendata-geospatialdenver.hub.arcgis.com/" target="_blank" rel="noopener noreferrer">City of Denver open data</a></span>
-  </p>
+    <li class="mb-0 flex items-center"><span class="map-key"></span>Light rail stations</li>
+  </ul>
 
   <div class="neighborhood-content">
     <Content />
@@ -77,7 +74,7 @@ const parks = places.filter((place) => place.kind === 'park');
     // Scroll-to-zoom is off so the map doesn't trap people scrolling the page.
     const map = L.map(mapEl, { scrollWheelZoom: false });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Outline: <a href="https://opendata-geospatialdenver.hub.arcgis.com/">City of Denver</a>',
       maxZoom: 19,
     }).addTo(map);
 
@@ -126,14 +123,15 @@ const parks = places.filter((place) => place.kind === 'park');
 
 <style>
   .map-key {
-    display: inline-block;
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-right: 0.4rem;
+    flex: none;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    /* Centers the dot under the 22px numbered pins and lines up the labels. */
+    margin: 0 calc(4px + 0.5rem) 0 4px;
     border: 2px solid #24504c;
     border-radius: 999px;
     background: #edd286;
-    vertical-align: -0.1rem;
   }
 
   .map-list { display: grid; gap: 0.35rem 1.25rem; }
@@ -153,7 +151,7 @@ const parks = places.filter((place) => place.kind === 'park');
     text-align: center;
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
   }
-  :global(.map-pin--key) { display: inline-block; margin-right: 0.5rem; }
+  :global(.map-pin--key) { flex: none; margin-right: 0.5rem; }
 
   .neighborhood-content :global(img) {
     width: 100%;
