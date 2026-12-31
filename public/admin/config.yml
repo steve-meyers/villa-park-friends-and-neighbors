@@ -53,6 +53,13 @@ collections:
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
+      - name: "villa-park-denver"
+        label: "Villa Park Neighborhood Page"
+        file: "src/content/pages/villa-park-denver.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text", hint: "About two sentences. Shows at the top of the page and on the home page." }
+          - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "circles"
     label: "Circles"

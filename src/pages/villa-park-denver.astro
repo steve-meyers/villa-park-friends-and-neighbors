@@ -1,0 +1,123 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import boundary from '../data/villa-park-boundary.json';
+
+const page = await getEntry('pages', 'villa-park-denver');
+const { Content } = await render(page!);
+
+// Coordinates come from the City of Denver's parks and rail station open data,
+// except Friendship Park, which the city doesn't list (location from Google Maps).
+const places = [
+  { name: 'Joe P. Martinez Park', kind: 'park', lat: 39.73063, lng: -105.04205 },
+  { name: 'Lakewood / Dry Gulch Park', kind: 'park', lat: 39.73356, lng: -105.04267 },
+  { name: 'Parque de la Amistad (Friendship Park)', kind: 'park', lat: 39.73344, lng: -105.03832 },
+  { name: 'Sandos Park', kind: 'park', lat: 39.72735, lng: -105.02884 },
+  { name: 'Paco Sánchez Park', kind: 'park', lat: 39.73638, lng: -105.0287 },
+  { name: 'Knox Station (W Line)', kind: 'station', lat: 39.73569, lng: -105.03284 },
+  { name: 'Perry Station (W Line)', kind: 'station', lat: 39.73479, lng: -105.03996 },
+  { name: 'Sheridan Station (W Line)', kind: 'station', lat: 39.73514, lng: -105.0531 },
+];
+---
+
+<BaseLayout
+  title="Villa Park, Denver: Neighborhood Map, History & Parks"
+  fullTitle
+  description="A neighbor's guide to Villa Park in west Denver, Colorado: boundaries and map, parks and trails, W Line light rail stations, schools, and local history."
+  image="/images/og-villa-park-denver.png"
+>
+  <h1>{page!.data.title}</h1>
+  {page!.data.intro && <p class="text-lg">{page!.data.intro}</p>}
+
+  <div
+    id="neighborhood-map"
+    role="region"
+    aria-label="Map of Villa Park, Denver"
+    class="isolate h-[320px] sm:h-[400px] w-full rounded-xl border border-[#e9e0c8] dark:border-night-border overflow-hidden mb-2"
+    data-boundary={JSON.stringify(boundary)}
+    data-places={JSON.stringify(places)}
+  >
+  </div>
+  <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+    <span><span class="map-key map-key--park"></span>Parks</span>
+    <span><span class="map-key map-key--station"></span>Light rail stations</span>
+    <span>Outline: <a href="https://opendata-geospatialdenver.hub.arcgis.com/" target="_blank" rel="noopener noreferrer">City of Denver open data</a></span>
+  </p>
+
+  <div class="neighborhood-content">
+    <Content />
+  </div>
+</BaseLayout>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface Place {
+    name: string;
+    kind: 'park' | 'station';
+    lat: number;
+    lng: number;
+  }
+
+  const mapEl = document.getElementById('neighborhood-map');
+  if (mapEl) {
+    const boundary: [number, number][] = JSON.parse(mapEl.dataset.boundary ?? '[]');
+    const places: Place[] = JSON.parse(mapEl.dataset.places ?? '[]');
+
+    // Scroll-to-zoom is off so the map doesn't trap people scrolling the page.
+    const map = L.map(mapEl, { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const outline = L.polygon(boundary, {
+      color: '#24504c',
+      weight: 3,
+      fillColor: '#7bb5b2',
+      fillOpacity: 0.2,
+      interactive: false,
+    }).addTo(map);
+    map.fitBounds(outline.getBounds(), { padding: [12, 12] });
+
+    for (const place of places) {
+      L.circleMarker([place.lat, place.lng], {
+        radius: 8,
+        color: '#24504c',
+        weight: 2,
+        fillColor: place.kind === 'park' ? '#5fa463' : '#edd286',
+        fillOpacity: 1,
+      })
+        .addTo(map)
+        .bindTooltip(place.name)
+        .bindPopup(place.name);
+    }
+  }
+</script>
+
+<style>
+  .map-key {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border: 2px solid #24504c;
+    border-radius: 999px;
+    vertical-align: -0.1rem;
+  }
+  .map-key--park { background: #5fa463; }
+  .map-key--station { background: #edd286; }
+
+  .neighborhood-content :global(img) {
+    width: 100%;
+    max-height: 24rem;
+    object-fit: cover;
+    border-radius: 0.75rem;
+  }
+
+  /* Keep the tops of the skyscrapers in the downtown skyline photo. */
+  .neighborhood-content :global(img[src*='pa260023']) {
+    object-position: top;
+  }
+</style>

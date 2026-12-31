@@ -15,6 +15,7 @@ When you click **Publish**, the CMS saves your change straight to the site's rep
 | **Resources** | [/resources](https://villaparkfans.com/resources) | Lower **Display Order** numbers show first. |
 | **News** | [/news](https://villaparkfans.com/news) | Links to outside articles about the neighborhood. **Category** groups them; lower **Display Order** numbers show first. |
 | **Pages → About Page** | The text of [/about](https://villaparkfans.com/about) | |
+| **Pages → Villa Park Neighborhood Page** | The text of [/villa-park-denver](https://villaparkfans.com/villa-park-denver) | The **Intro** also shows on the home page. The map is built into the code. |
 | **Homepage Banner** | A strip across the top of the home page | Turn it on or off with **Show Banner** without deleting anything. Add more than one message and they rotate. Each message can have a link. |
 | **About Page Photos** | The "Around the Neighborhood" photo gallery on both the home page and the About page | See [Managing photos](photos.md). |
 
