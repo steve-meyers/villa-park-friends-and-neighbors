@@ -2,9 +2,10 @@
 title: Let There Be Lights!
 date: 2026-12-31T11:19:00.000-07:00
 author: Neighborhood Team
-summary: New solar lights now brighten the paths through Paco Sanchez Park in
-  Denver's Villa Park neighborhood, making winter walks and bike rides easier
-  and safer.
+summary: Happy New Years from Villa Park Friends and Neighbors! Our new solar
+  lights now brighten the paths through Paco Sanchez Park in Denver's Villa Park
+  neighborhood, making winter walks and bike rides easier and safer. We couldn't
+  be happier!
 image: /images/uploads/img-8997.jpg
 imageAlt: Our brand new solar light towering over the gulch as the light rail
   passes through the Lakewood Gulch
