@@ -11,6 +11,8 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
+const neighborhood = await getEntry('pages', 'villa-park-denver');
+
 const galleryEntry = await getEntry('gallery', 'photos');
 const photos = galleryEntry?.data.photos ?? [];
 ---
@@ -74,6 +76,16 @@ const photos = galleryEntry?.data.photos ?? [];
   <p>
     <a href="/blog" class="btn">See all posts &rarr;</a>
   </p>
+
+  {neighborhood?.data.intro && (
+    <section>
+      <h2>About Villa Park, Denver</h2>
+      <p>{neighborhood.data.intro}</p>
+      <p>
+        <a href="/villa-park-denver" class="btn">Explore the neighborhood &rarr;</a>
+      </p>
+    </section>
+  )}
 
   <div class="flex flex-col gap-5 mt-8">
     <NewsletterSignup id="newsletter" />

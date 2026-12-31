@@ -1,0 +1,167 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import boundary from '../data/villa-park-boundary.json';
+
+const page = await getEntry('pages', 'villa-park-denver');
+const { Content } = await render(page!);
+
+// Coordinates come from the City of Denver's parks and rail station open data,
+// except Friendship Park, which the city doesn't list (location from Google Maps).
+const places = [
+  { name: 'Joe P. Martinez Park', kind: 'park', lat: 39.73063, lng: -105.04205 },
+  { name: 'Lakewood / Dry Gulch Park', kind: 'park', lat: 39.73356, lng: -105.04267 },
+  { name: 'Parque de la Amistad (Friendship Park)', kind: 'park', lat: 39.73344, lng: -105.03832 },
+  { name: 'Sandos Park', kind: 'park', lat: 39.72735, lng: -105.02884 },
+  { name: 'Paco Sánchez Park', kind: 'park', lat: 39.73638, lng: -105.0287 },
+  { name: 'Knox Station (W Line)', kind: 'station', lat: 39.73569, lng: -105.03284 },
+  { name: 'Perry Station (W Line)', kind: 'station', lat: 39.73479, lng: -105.03996 },
+  { name: 'Sheridan Station (W Line)', kind: 'station', lat: 39.73514, lng: -105.0531 },
+];
+const parks = places.filter((place) => place.kind === 'park');
+---
+
+<BaseLayout
+  title="Villa Park, Denver: Neighborhood Map, History & Parks"
+  fullTitle
+  description="A neighbor's guide to Villa Park in west Denver, Colorado: boundaries and map, parks and trails, W Line light rail stations, schools, and local history."
+  image="/images/og-villa-park-denver.png"
+>
+  <h1>{page!.data.title}</h1>
+  {page!.data.intro && <p class="text-lg">{page!.data.intro}</p>}
+
+  <div
+    id="neighborhood-map"
+    role="region"
+    aria-label="Map of Villa Park, Denver"
+    class="isolate h-[320px] sm:h-[400px] w-full rounded-xl border border-[#e9e0c8] dark:border-night-border overflow-hidden mb-2"
+    data-boundary={JSON.stringify(boundary)}
+    data-places={JSON.stringify(places)}
+  >
+  </div>
+  <ul class="map-list list-none pl-0 mt-4 mb-4 text-sm" aria-label="Map key">
+    {parks.map((park, i) => (
+      <li class="mb-0">
+        <button type="button" data-park={i} class="flex items-center cursor-pointer text-left hover:underline">
+          <span class="map-pin map-pin--key">{i + 1}</span>{park.name}
+        </button>
+      </li>
+    ))}
+    <li class="mb-0 flex items-center"><span class="map-key"></span>Light rail stations</li>
+  </ul>
+
+  <div class="neighborhood-content">
+    <Content />
+  </div>
+</BaseLayout>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface Place {
+    name: string;
+    kind: 'park' | 'station';
+    lat: number;
+    lng: number;
+  }
+
+  const mapEl = document.getElementById('neighborhood-map');
+  if (mapEl) {
+    const boundary: [number, number][] = JSON.parse(mapEl.dataset.boundary ?? '[]');
+    const places: Place[] = JSON.parse(mapEl.dataset.places ?? '[]');
+
+    // Scroll-to-zoom is off so the map doesn't trap people scrolling the page.
+    const map = L.map(mapEl, { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Outline: <a href="https://opendata-geospatialdenver.hub.arcgis.com/">City of Denver</a>',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const outline = L.polygon(boundary, {
+      color: '#24504c',
+      weight: 3,
+      fillColor: '#7bb5b2',
+      fillOpacity: 0.2,
+      interactive: false,
+    }).addTo(map);
+    map.fitBounds(outline.getBounds(), { padding: [12, 12] });
+
+    for (const station of places.filter((place) => place.kind === 'station')) {
+      L.circleMarker([station.lat, station.lng], {
+        radius: 6,
+        color: '#24504c',
+        weight: 2,
+        fillColor: '#edd286',
+        fillOpacity: 1,
+      })
+        .addTo(map)
+        .bindTooltip(station.name)
+        .bindPopup(station.name);
+    }
+
+    // Parks are numbered to match the list under the map.
+    const parkMarkers = places
+      .filter((place) => place.kind === 'park')
+      .map((park, i) =>
+        L.marker([park.lat, park.lng], {
+          icon: L.divIcon({ className: 'map-pin', html: String(i + 1), iconSize: [22, 22] }),
+          alt: park.name,
+        })
+          .addTo(map)
+          .bindTooltip(park.name)
+          .bindPopup(park.name)
+      );
+    document.querySelectorAll<HTMLButtonElement>('[data-park]').forEach((button) => {
+      button.addEventListener('click', () => {
+        mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        parkMarkers[Number(button.dataset.park)]?.openPopup();
+      });
+    });
+  }
+</script>
+
+<style>
+  .map-key {
+    flex: none;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    /* Centers the dot under the 22px numbered pins and lines up the labels. */
+    margin: 0 calc(4px + 0.5rem) 0 4px;
+    border: 2px solid #24504c;
+    border-radius: 999px;
+    background: #edd286;
+  }
+
+  .map-list { display: grid; gap: 0.35rem 1.25rem; }
+  @media (min-width: 640px) {
+    .map-list { grid-template-columns: 1fr 1fr; }
+  }
+
+  :global(.map-pin) {
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #2f6b3a;
+    color: #fff;
+    font: 800 12px/18px var(--font-body);
+    text-align: center;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  }
+  :global(.map-pin--key) { flex: none; margin-right: 0.5rem; }
+
+  .neighborhood-content :global(img) {
+    width: 100%;
+    max-height: 24rem;
+    object-fit: cover;
+    border-radius: 0.75rem;
+  }
+
+  /* Keep the tops of the skyscrapers in the downtown skyline photo. */
+  .neighborhood-content :global(img[src*='pa260023']) {
+    object-position: top;
+  }
+</style>

@@ -21,4 +21,6 @@ One other benefit to being an RNO is that it enables us to apply for things that
 
 From here, we can determine things like whether we want our group to be registered formally as a nonprofit. For now, though, we're excited to have this as a win for Villa Park Friends and Neighbors. 
 
+Want to be part of it? [See our boundaries and how to join](/about#our-rno).
+
 ![The skyline of Denver taken from Villa Park, Denver by Steven Meyers ](/images/uploads/pa260023.jpg)

@@ -32,6 +32,7 @@ npm run dev      # http://localhost:4321
     ├── components/          # banner, photo gallery, Discord/Facebook invites, newsletter signup, snowfall
     ├── content/             # the Markdown content admins edit (blog, circles, resources, news, pages, banner, gallery)
     ├── content.config.ts    # schema for each content collection
+    ├── data/                # Villa Park boundary for the neighborhood map
     ├── layouts/
     │   └── BaseLayout.astro # header, menu, light/dark toggle, homepage banner, footer
     ├── lib/                 # Google Calendar, Google Sheets (little libraries), image CDN, and GitHub helpers
@@ -40,19 +41,23 @@ npm run dev      # http://localhost:4321
     │   ├── api/             # endpoints behind those admin tools
     │   ├── blog/, circles/  # post and circle pages built from content
     │   ├── events/          # per-event pages and .ics downloads
-    │   └── ...              # home, about, contact, events, little-libraries, news, resources, winter-festival
+    │   └── ...              # home, about, contact, events, little-libraries, news, resources, villa-park-denver, winter-festival
     └── styles/global.css    # colors, fonts, and theme
 ```
 
 ## How pages are built
 
-Most pages are **built ahead of time** when the site deploys: the home page, blog, circles, resources, news, about, contact, and the Winter Festival page. Content changes go live when Netlify finishes rebuilding.
+Most pages are **built ahead of time** when the site deploys: the home page, blog, circles, resources, news, about, the Villa Park neighborhood page, contact, and the Winter Festival page. Content changes go live when Netlify finishes rebuilding.
 
 These pages **run on demand** as Netlify Functions (`export const prerender = false`):
 
 - `/events`, `/events/<event>`, and `/events/<event>.ics` fetch from Google Calendar on each request. Netlify's CDN caches them for 5 minutes.
 - `/little-libraries` fetches the little library list from a Google Sheet (`src/lib/libraries.ts`), also cached for 5 minutes. The map itself is drawn in the browser with [Leaflet](https://leafletjs.com) and OpenStreetMap tiles.
 - `/admin/newsletter` and `/admin/photos`, plus their endpoints under `/api/newsletter/*` and `/api/photos/*`.
+
+The map on `/villa-park-denver` also uses Leaflet. Its outline is `src/data/villa-park-boundary.json`, a simplified copy of the Villa Park shape in the City of Denver's statistical neighborhoods open data. The park and station pins are listed in `src/pages/villa-park-denver.astro`.
+
+`/villa-park-rno` is a short link to the RNO section of the About page, set under `redirects` in `astro.config.mjs`. It depends on the "Our RNO" heading in `src/content/pages/about.md`; if that heading is renamed, update the link.
 
 ## Content collections and the CMS
 
