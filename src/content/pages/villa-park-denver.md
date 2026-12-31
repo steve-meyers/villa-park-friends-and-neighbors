@@ -28,7 +28,7 @@ Lakewood Gulch and Dry Gulch run through the neighborhood, with a paved trail al
 * **[Joe P. Martinez Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Martinez-Park)** is our newly renovated neighborhood park and the home of the [Villa Park Winter Festival](/winter-festival). It's named for Private Joe P. Martinez, who received the Medal of Honor for his service in World War II.
 * **[Lakewood / Dry Gulch Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Lakewood-Dry-Gulch-Park)** follows the creeks, with a paved trail, a playground, and disc golf.
 * **[Parque de la Amistad (Friendship Park)](https://www.google.com/maps/search/?api=1&query=39.733441,-105.0383162)** is a small green space just north of 10th Avenue near Perry Street.
-* **Sandos Park** follows Weir Gulch in the southeast corner of the neighborhood, near 6th Avenue and Federal Boulevard.
+* **[Sandos Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Sandos-Park)** follows Weir Gulch in the southeast corner of the neighborhood, near 6th Avenue and Federal Boulevard, with baseball and soccer fields and a bike skills course.
 * **[Paco Sánchez Park](https://www.denvergov.org/Community/Parks-and-Public-Spaces/Parks-Directory/Sanchez-Paco-Park)**, just across the gulch, has a big playground, basketball courts, and a skate park.
 
 ![A creek running through golden fall leaves in Villa Park, Denver](/images/uploads/villa-park-gulch-fall.jpg)
